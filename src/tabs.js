@@ -1,6 +1,6 @@
 import { html, nothing, render } from "lit";
-import { addStyles, applyStyle, badgeEl, CHEV, core, fly, live, rowStyle, spot } from "./core.js";
-import { viewKey, viewName, viewShown } from "./model.js";
+import { addStyles, applyStyle, badgeEl, CHEV, core, fly, ico, live, rowStyle, spot } from "./core.js";
+import { viewIcon, viewKey, viewName, viewShown } from "./model.js";
 import { TABS_CSS } from "./styles.js";
 
 const last = new Map(); // group id -> the sub-tab opened last
@@ -10,6 +10,7 @@ export const rootUrl = (root) => root.panel?.url_path || root.route?.prefix?.rep
 function clean(sr) {
   sr.querySelectorAll(".ss-tg").forEach((n) => n.remove());
   sr.querySelectorAll(".ss-hid").forEach((n) => n.classList.remove("ss-hid"));
+  sr.querySelectorAll(".ss-own").forEach((n) => n.remove());
   sr.querySelector(".ss-sub")?.remove();
   sr.querySelector("#view")?.style.removeProperty("--header-height");
 }
@@ -49,7 +50,7 @@ export function syncTabs(root) {
     const target = members.find((m) => m.i === last.get(g.id)) || members[0];
     const href = (m) => `/${url}/${m.v.path || m.i}`;
     const l = live(hass, g);
-    const entries = members.map((m) => ({ it: {}, href: href(m), title: viewName(dash, m.v, m.i), icon: m.v.icon, active: m === cur, live: {} }));
+    const entries = members.map((m) => ({ it: {}, href: href(m), title: viewName(dash, m.v, m.i), icon: viewIcon(dash, m.v, m.i), active: m === cur, live: {} }));
 
     let box = strip.querySelector(`.ss-tg[data-id="${CSS.escape(g.id)}"]`);
     if (!box) {
@@ -60,7 +61,7 @@ export function syncTabs(root) {
     }
     if (box.nextElementSibling !== first) first.before(box);
     keep.add(box);
-    const inside = html`${g.icon ? html`<ha-icon class="ss-ic" .icon=${g.icon}></ha-icon>` : nothing}<span>${g.name || "Group"}</span>${badgeEl(l.badge)}`;
+    const inside = html`${g.icon ? ico(g.icon, "ss-ic") : nothing}<span>${g.name || "Group"}</span>${badgeEl(l.badge)}`;
     const menu = dash.mode === "menu";
     const pop = (ev) => {
       const b = ev.currentTarget;
@@ -78,7 +79,20 @@ export function syncTabs(root) {
     if (cur && !menu) sub = { g, entries };
   }
 
-  tabs.forEach((t) => t.classList.toggle("ss-hid", hide.has(t)));
+  tabs.forEach((t, i) => {
+    t.classList.toggle("ss-hid", hide.has(t));
+    // An icon chosen here goes in front of Home Assistant's own, which is then hidden.
+    const icon = views[i] && !hide.has(t) && dash.icons[viewKey(views[i], i)];
+    let own = t.querySelector(".ss-own");
+    if (!icon) return own?.remove();
+    if (!own) {
+      own = document.createElement("span");
+      own.className = "ss-own";
+      t.prepend(own);
+    }
+    own.classList.toggle("wide", !views[i].icon || !!(views[i].show_icon_and_title && views[i].title));
+    render(ico(icon), own);
+  });
   strip.querySelectorAll(".ss-tg").forEach((b) => keep.has(b) || b.remove());
 
   let bar = sr.querySelector(".ss-sub");
@@ -102,7 +116,7 @@ export function syncTabs(root) {
   render(
     html`${sub.entries.map((e, n) => html`<div class=${`ss-row ${e.active ? "act" : ""}`} style=${rowStyle(sub.g, null, null, n)} @pointermove=${spot}>
       <div class="ss-fx"></div>
-      <a class="ss-main ss-tb" href=${e.href} aria-current=${e.active ? "page" : nothing}>${e.icon ? html`<ha-icon class="ss-ic" .icon=${e.icon}></ha-icon>` : nothing}<span>${e.title}</span></a>
+      <a class="ss-main ss-tb" href=${e.href} aria-current=${e.active ? "page" : nothing}>${e.icon ? ico(e.icon, "ss-ic") : nothing}<span>${e.title}</span></a>
     </div>`)}`,
     bar
   );

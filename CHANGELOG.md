@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+- New: a library of 2,640 full-color icons, for sidebar groups, sidebar items, links, dashboard tabs and sub-tabs.
+- 96 of them are smart home icons drawn for NavStudio: stove, garage, thermostat, smart lock, robot vacuum, solar panel and more. 198 are weather icons that move.
+- New icon picker with subjects and one search for everything, including Home Assistant's own one-color icons.
+- **Use color icons** gives your whole sidebar, or all tabs of a dashboard, fitting color icons in one click. **Use one-color icons** goes back.
+- Dashboard tabs and sub-tabs can now have their own icon in NavStudio, without changing the dashboard.
+
 ## 1.0.0
 - First release: folding groups for the Home Assistant sidebar, and sub-tabs for the tabs across the top of your dashboards.
 - Any sidebar item can go in a group: dashboards, apps, built-in pages and your own links. A dashboard can also list its tabs right in the sidebar.

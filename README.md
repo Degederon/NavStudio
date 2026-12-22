@@ -8,7 +8,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.0.0-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English-2E9E6B.svg)](custom_components/navstudio/translations)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Degederon/NavStudio/blob/main/LICENSE)
 
@@ -21,7 +21,7 @@
 
 Created by Degederon as a concept Home Assistant navigation application. Be sure to post your [comments and feedback](https://github.com/Degederon/NavStudio/issues)!
 
-NavStudio tidies up Home Assistant navigation. Group sidebar items into folding menus, give dashboard tabs their own sub-tabs, and add colors, glows and animations. Live badges can show the temperature or flash an alert. Set it all up by pointing and clicking, with no YAML.
+NavStudio tidies up Home Assistant navigation. Group sidebar items into folding menus, give dashboard tabs their own sub-tabs, and add colors, glows, animations and more than 2,600 color icons. Live badges can show the temperature or flash an alert. Set it all up by pointing and clicking, with no YAML.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/01-groups-and-sub-tabs.jpg" alt="Home Assistant with colored sidebar groups, live snow in the Weather group, and a second row of sub-tabs above a dashboard" width="100%">
@@ -34,6 +34,7 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 - [Requirements](#requirements)
 - [Step-by-step setup](#step-by-step-setup)
 - [Using NavStudio](#using-navstudio)
+- [Color icons](#color-icons)
 - [Looks and effects](#looks-and-effects)
 - [Live badges and alerts](#live-badges-and-alerts)
 - [Layouts for each person](#layouts-for-each-person)
@@ -42,6 +43,7 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 - [Comments and feedback](#comments-and-feedback)
 - [Privacy](#privacy)
 - [Contributing](#contributing)
+- [Icon credits](#icon-credits)
 - [License](#license)
 
 ## Features
@@ -52,6 +54,8 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 | **Dashboard sub-tabs** | Group the tabs across the top of a dashboard. Sub-tabs show in a second row or a drop-down menu. |
 | **Dashboard tabs in the sidebar** | A dashboard can list its tabs right under its name in the sidebar. |
 | **Sort it for me** | One click makes a first set of groups, such as Weather, Family and Admin, from what is in your sidebar. |
+| **2,640 color icons** | Smart home devices, moving weather, food, animals, faces, flags and more, all built in. |
+| **Use color icons** | One click gives every item a color icon that fits its name. |
 | **Six looks** | Clean, Neon, Aurora, Glass, Sunset and Candy, with **Surprise me** for a random mix. |
 | **Your own colors and effects** | Colors and gradients for every group, plus shapes, glows, moving borders, hover effects and icon animations. |
 | **Live badges** | Show a temperature, a count or an open door next to any item. |
@@ -66,6 +70,10 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 All pictures are of NavStudio in Home Assistant with example dashboards.
 
 <table>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/10-icon-library.jpg" alt="The icon library in the NavStudio editor" width="100%"><br><sub><b>The icon library.</b> Pick a subject or search. The menu on the left shows color icons in use.</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/11-color-icons.jpg" alt="Some of the color icons" width="100%"><br><sub><b>Color icons.</b> A small part of the 2,640 that are built in.</sub></td>
+</tr>
 <tr>
 <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/02-drop-down.jpg" alt="Sub-tabs in a drop-down menu" width="100%"><br><sub><b>Drop-down sub-tabs.</b> The Clean look, with a dashboard's rooms behind one tab.</sub></td>
 <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/03-editor.jpg" alt="The NavStudio editor" width="100%"><br><sub><b>The editor.</b> Drag items, or click them in and out of a group. The menu changes as you go.</sub></td>
@@ -159,6 +167,24 @@ While you edit the dashboard itself, Home Assistant shows its normal tabs.
 
 In the editor, click a dashboard and turn on **Show this dashboard's tabs under it**. A small arrow then opens its tabs in the sidebar.
 
+## Color icons
+
+- **Everything at once:** in the editor, select **Use color icons** on the **Left menu** page. Do the same on the **Dashboard tabs** page for the tabs of a dashboard.
+- **One at a time:** click an item, select the box under **Icon**, then pick a subject or search for a word such as `stove`.
+- **One color** at the end of the subjects holds Home Assistant's own icons.
+- The weather icons move. They stand still when **Amount of motion** is **Calm** or **Off**, or when your device asks for less motion.
+
+| Subject | Icons |
+|---|---|
+| Smart home (drawn for NavStudio) | 96 |
+| Weather (moving) | 198 |
+| Objects, travel and places, nature, food, fun and sport, people, faces and hearts, symbols | 1,577 |
+| Glossy | 199 |
+| Office | 312 |
+| Flags | 258 |
+
+The color icons are for the sidebar, tabs and sub-tabs. Cards inside your dashboards keep using Home Assistant's icons.
+
 ## Looks and effects
 
 | Choice | Options |
@@ -222,13 +248,25 @@ When reporting a problem, include your Home Assistant version, your browser or a
 
 ## Contributing
 
-Bug reports and pull requests are welcome. The script in `custom_components/navstudio/frontend` is built from `src`:
+Bug reports and pull requests are welcome. The script and the icon library in `custom_components/navstudio/frontend` are built from `src` and `icons`:
 
 ```
 npm install
 npm run build
 npm test
 ```
+
+## Icon credits
+
+The smart home icons are part of NavStudio. The others come from these open collections, all under the MIT license. The full notices are in [ICON-LICENSES.md](custom_components/navstudio/ICON-LICENSES.md).
+
+| Icons | Made by |
+|---|---|
+| Objects to symbols | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft |
+| Glossy | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft |
+| Weather | [Meteocons](https://github.com/basmilius/meteocons) by Bas Milius |
+| Office | [Flat Color Icons](https://github.com/icons8/flat-color-icons) by Icons8 |
+| Flags | [Circle Flags](https://github.com/HatScripts/circle-flags) by HatScripts |
 
 ## License
 

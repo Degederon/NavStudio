@@ -52,6 +52,9 @@ export const LOOK_CSS = `
 .ss-main{transition:transform var(--ss-t);transform-origin:left center}
 .ss-row>.ss-fx{transition:background-color var(--ss-t),box-shadow var(--ss-t),transform var(--ss-t)}
 
+/* color icons, with a thin light edge so they stand out on a colored row */
+.ss-pic{width:26px;height:26px;margin:-1px;flex:none;display:block;object-fit:contain;-webkit-user-drag:none;filter:drop-shadow(0 0 .7px rgba(0,0,0,.5))}
+.ss-row:is(.hdr,.act) .ss-pic{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}
 /* icons move when you point at a row, and on the open page once */
 @keyframes ss-i-bounce{30%{transform:translateY(-5px)}60%{transform:translateY(2px)}}
 @keyframes ss-i-spin{to{transform:rotate(360deg)}}
@@ -167,12 +170,13 @@ button.ss-chev{pointer-events:auto}
 
 export const TABS_CSS = `${hostLook}
 :host{--ss-text:var(--app-header-text-color,#fff)}
-ha-tab-group-tab.ss-hid{display:none}
+ha-tab-group-tab.ss-hid,ha-tab-group-tab>.ss-own~ha-icon{display:none}
+ha-tab-group-tab>.ss-own{display:inline-flex;vertical-align:middle}.ss-own.wide{margin-inline-end:8px}.ss-own ha-icon{--mdc-icon-size:24px}
 .ss-tg{display:flex;align-items:center;height:var(--header-height,56px);padding:0 4px;flex:none}
 .ss-tg .ss-row{border-radius:var(--r);cursor:pointer}
 :host([data-ss-shape=tab]) .ss-tg .ss-row,:host([data-ss-shape=tab]) .ss-sub .ss-row{--r:12px 12px 2px 2px}
 .ss-tb{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;background:none;font:inherit;font-size:var(--ha-font-size-m,14px);font-weight:600;color:var(--fg,inherit);cursor:pointer;text-decoration:none;white-space:nowrap;border-radius:var(--r)}
-.ss-tb ha-icon{--mdc-icon-size:20px;display:flex}
+.ss-tb ha-icon{--mdc-icon-size:20px;display:flex}.ss-tb .ss-pic{width:22px;height:22px}
 .ss-tb svg{width:18px;height:18px;fill:currentColor;transition:transform .25s}
 .ss-tb[aria-expanded=true] svg{transform:rotate(180deg)}
 .ss-tb:focus-visible,.ss-tb:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
@@ -196,7 +200,7 @@ export const FLY_CSS = `${hostLook}
 @media (prefers-reduced-motion:reduce){.fly{animation:none!important}}
 .ss-tb{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;text-decoration:none;color:var(--fg,inherit);font-size:14px;font-weight:500;border-radius:var(--r)}
 .ss-tb .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ss-tb ha-icon{--mdc-icon-size:22px;color:var(--fg,var(--c1))}
+.ss-tb ha-icon{--mdc-icon-size:22px;color:var(--fg,var(--c1))}.ss-tb .ss-pic{width:24px;height:24px}
 .ss-tb:focus-visible{outline:2px solid var(--c1);outline-offset:-2px}
 .ss-row{margin-bottom:2px}
 .ss-row:not(.act):hover>.ss-fx{background:color-mix(in srgb,var(--c1) 14%,transparent)}

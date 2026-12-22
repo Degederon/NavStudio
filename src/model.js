@@ -116,7 +116,9 @@ export function normalize(raw) {
     }));
     const names = {};
     for (const [k, n] of Object.entries(d?.names && typeof d.names === "object" ? d.names : {}).slice(0, 100)) if (str(n)) names[k] = str(n);
-    if (groups.length) dash[url] = { names, mode: oneOf(d.mode, ["row", "menu"], "row"), groups };
+    const icons = {};
+    for (const [k, n] of Object.entries(d?.icons && typeof d.icons === "object" ? d.icons : {}).slice(0, 100)) if (icon(n)) icons[k] = icon(n);
+    if (groups.length || Object.keys(icons).length) dash[url] = { names, icons, mode: oneOf(d.mode, ["row", "menu"], "row"), groups };
   }
   return {
     v: VERSION,
@@ -219,7 +221,42 @@ export function suggest(entries) {
   }).filter(Boolean);
 }
 
+/* ---- color icons ---- */
+
+// "nshome:stove" is a picture from the color library. Anything else ("mdi:stove") is a Home Assistant icon.
+const COLOR = /^ns(home|weather|emoji|glossy|flat|flag):([a-z0-9-]+)$/;
+export function colorFile(name) {
+  const m = COLOR.exec(name || "");
+  return m && `${m[1]}/${m[2]}`;
+}
+
+// The best color icon for a name. The first match wins, so special names come before general ones.
+export const COLOR_RULES = [
+  [/radar|\bwx ?map|weather ?map/, "nshome:radar"], [/storm|lightning|thunder|hurricane|tornado/, "nsweather:thunderstorms"], [/weather ?station|tempest/, "nshome:weather-station"],
+  [/weather|forecast|\bwx\b/, "nsweather:partly-cloudy-day"], [/snow|ski/, "nsweather:snow"], [/\brain/, "nsweather:rain"], [/\bwind(y|s)?\b/, "nsweather:wind"],
+  [/ticker/, "nsflat:line-chart"], [/news|headline|\brss\b/, "nshome:news"], [/shopping|grocer/, "nshome:shopping"], [/task|chore|to-?do/, "nshome:task-board"], [/note|memo/, "nshome:notes"],
+  [/house ?call|intercom|announce/, "nshome:intercom"], [/calendar|agenda|schedule/, "nsflat:calendar"], [/famil|people|person|kids/, "nsflat:conference-call"], [/mail|package|deliver/, "nshome:mailbox"],
+  [/robot|vacuum|roomba/, "nshome:robot-vacuum"], [/door ?bell/, "nshome:doorbell"], [/camera|\bcams?\b|cctv|frigate|\bnvr\b/, "nshome:cctv"], [/alarm|siren|alert/, "nshome:siren"], [/secur/, "nshome:home-security"],
+  [/lock/, "nshome:smart-lock"], [/garage/, "nshome:garage"], [/door|entry|hall/, "nshome:front-door"], [/window/, "nshome:window"], [/blind|shade|curtain|cover/, "nshome:blinds"],
+  [/thermostat|nest/, "nshome:thermostat"], [/climate|hvac|heat|cool|temperature/, "nshome:home-climate"], [/humid/, "nshome:humidity"], [/fan|ventil/, "nshome:fan"],
+  [/solar/, "nshome:solar-panel"], [/generator/, "nshome:generator"], [/\bev\b|charger/, "nshome:ev-charger"], [/energy|power|emporia|electric/, "nshome:home-energy"],
+  [/stove|oven|range/, "nshome:stove"], [/fridge|freezer|refriger/, "nshome:fridge"], [/laundry|washer|washing/, "nshome:washer"], [/dryer/, "nshome:dryer"], [/dish/, "nshome:dishwasher"], [/kitchen|cook|recipe/, "nshome:kitchen"],
+  [/bath|shower|toilet/, "nshome:bathroom"], [/bed/, "nshome:bed"], [/living|lounge|sofa|den\b/, "nshome:sofa"], [/office|desk|study/, "nshome:office"], [/pool|swim/, "nshome:pool"], [/hot ?tub|spa\b|sauna/, "nshome:hot-tub"],
+  [/sprinkler|irrigat|lawn/, "nshome:sprinkler"], [/garden|yard|outside|outdoor|patio/, "nshome:outside"], [/leak|flood/, "nshome:water-leak"], [/filter/, "nshome:water-filter"], [/water/, "nshome:faucet"], [/light|lamp/, "nshome:light-bulb"],
+  [/christmas|holiday/, "nshome:holiday"], [/\bpets?\b|\bdogs?\b|\bcats?\b/, "nshome:pet"], [/\bcars?\b|vehicle|tesla/, "nshome:car"], [/trash|garbage|recycl/, "nshome:trash"],
+  [/music|spotify|sonos|speaker/, "nshome:speaker"], [/\btv\b|televis|plex|jellyfin|movie|theat/, "nshome:television"], [/media/, "nshome:media"], [/voice|assist|alexa|echo/, "nshome:voice-assistant"],
+  [/mqtt/, "nshome:mqtt"], [/matter|zigbee|z-?wave|zha|thread|\bhub\b|esphome/, "nshome:hub"], [/terminal|ssh|console/, "nshome:terminal"], [/file|editor|studio code|yaml/, "nshome:file-editor"],
+  [/router|network|wi-?fi|unifi|adguard|pi-?hole/, "nshome:router"], [/server|proxmox|\bnas\b|samba|backup/, "nshome:server"], [/developer|tool|node-?red|setting/, "nshome:tools"], [/admin|system/, "nshome:admin"],
+  [/hacs|marketplace|store/, "nsflat:shop"], [/history/, "nshome:history"], [/logbook|activity|\blog/, "nshome:logbook"], [/chart|graph|statistic|stock/, "nshome:chart"], [/\bmaps?\b|location/, "nsemoji:world-map"],
+  [/phone|mobile/, "nshome:phone-app"], [/overview|dashboard/, "nshome:dashboard"], [/home|house|main/, "nshome:house"],
+];
+export const colorIcon = (title, other = "nsglossy:apps") => COLOR_RULES.find(([re]) => re.test(title.toLowerCase()))?.[1] || other;
+
+export const plainIcon = (name) => IDEAS.find((x) => x.name === name)?.icon || "";
+
 /* ---- dashboard views ---- */
+
+export const viewIcon = (d, v, i) => d?.icons?.[viewKey(v, i)] || v.icon;
 
 export const viewName = (d, v, i) => d?.names?.[viewKey(v, i)] || v.title || pathName(v.path) || `Page ${i + 1}`;
 // Tabs that only have an icon still have an address, such as "living-room".

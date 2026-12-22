@@ -1,5 +1,5 @@
 import { html, nothing, render } from "lit";
-import { badgeOf, clone, colorVars, isAlert, normalize, paint, shift, sky } from "./model.js";
+import { badgeOf, clone, colorFile, colorVars, isAlert, normalize, paint, shift, sky } from "./model.js";
 import { FLY_CSS } from "./styles.js";
 
 export const KEY = "navstudio";
@@ -131,6 +131,16 @@ export function addStyles(root, css) {
   root.appendChild(el);
 }
 
+// One icon: a picture from the color library, or a Home Assistant icon. slot is for the sidebar's own rows.
+export const iconUrl = (file) => `/navstudio/icons/${file}?v=${ICONS_V}`;
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+export function ico(name, cls = "", slot = nothing) {
+  const file = colorFile(name);
+  if (!file) return html`<ha-icon class=${cls} slot=${slot} .icon=${name}></ha-icon>`;
+  const still = file.startsWith("weather/") && (calm.matches || core.active?.style.motion !== "full");
+  return html`<img class=${`ss-pic ${cls}`} slot=${slot} src=${iconUrl(`${file}${still ? ".still" : ""}.svg`)} alt="" draggable="false" />`;
+}
+
 const DROPS = [4, 13, 22, 31, 41, 52, 61, 70, 79, 88, 95];
 export function weatherLayer(hass, id) {
   const kind = id && sky(hass.states[id]?.state);
@@ -197,7 +207,7 @@ class Fly extends HTMLElement {
         ${entries.map((e, n) => html`<div class=${`ss-row ${e.active ? "act" : ""} ${e.live.alarm ? "alert" : ""}`} style=${rowStyle(e.it, group, e.live, n)} @pointermove=${spot}>
           <div class="ss-fx"></div>
           <a class="ss-main ss-tb" href=${e.href} target=${e.target || nothing} rel=${e.target ? "noreferrer" : nothing} aria-current=${e.active ? "page" : nothing}>
-            ${e.icon ? html`<ha-icon class="ss-ic" .icon=${e.icon}></ha-icon>` : nothing}<span class="t">${e.title}</span>${badgeEl(e.live.badge)}
+            ${e.icon ? ico(e.icon, "ss-ic") : nothing}<span class="t">${e.title}</span>${badgeEl(e.live.badge)}
           </a></div>`)}`,
       this.box
     );

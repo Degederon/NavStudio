@@ -59,3 +59,14 @@ test("text stays readable on filled rows", () => {
     assert.ok(m.contrast(p.ink, p.f1) >= 3 && m.contrast(p.ink, p.f2) >= 3, `${c} ${JSON.stringify(p)}`);
   }
 });
+test("color icons", () => {
+  assert.equal(m.colorFile("nshome:stove"), "home/stove");
+  for (const x of ["mdi:stove", "", null, "nshome:../x", "nsother:a"]) assert.equal(m.colorFile(x), null);
+  assert.equal(m.colorIcon("Stove"), "nshome:stove");
+  assert.equal(m.colorIcon("MQTT Explorer"), "nshome:mqtt");
+  assert.equal(m.colorIcon("Something else"), "nsglossy:apps");
+  const c = m.normalize({ items: [{ t: "page", path: "a", icon: "nshome:stove" }], dash: { x: { icons: { a: "nshome:stove", b: "javascript:1 2" } } } });
+  assert.equal(c.items[0].icon, "nshome:stove");
+  assert.deepEqual(c.dash.x.icons, { a: "nshome:stove" });
+  assert.deepEqual(m.normalize({ dash: { x: { groups: [{ views: ["a"] }] } } }).dash.x.icons, {});
+});

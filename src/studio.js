@@ -1,7 +1,7 @@
 import { css, html, LitElement, nothing, unsafeCSS } from "lit";
-import { core, getHass, homeAssistant } from "./core.js";
+import { core, getHass, homeAssistant, ico, iconUrl } from "./core.js";
 import {
-  clone, DEFAULT_STYLE, find, HEX, ICON, keyOf, LOOKS, move, newGroup, newPage, normalize, nudge, paint, placed, safeUrl, shift, suggest, uid, viewKey, viewName, viewShown,
+  clone, colorFile, colorIcon, DEFAULT_STYLE, find, HEX, ICON, keyOf, LOOKS, move, newGroup, newPage, normalize, nudge, paint, placed, plainIcon, safeUrl, shift, suggest, uid, viewIcon, viewKey, viewName, viewShown,
 } from "./model.js";
 import { isDashboard, panelIcon, panelTitle } from "./sidebar.js";
 import { LOOK_CSS } from "./styles.js";
@@ -29,8 +29,14 @@ const I = {
   bin: p("M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"),
 };
 
-let iconList = null;
+let iconList = null; // Home Assistant's own icons
+let library = null; // the color icons: {count, cats: [{id, label, kind, icons: [[name, search words]]}]}
 const loadIcons = async () => {
+  try {
+    library ||= await (await fetch(iconUrl("index.json"))).json();
+  } catch {
+    library = { count: 0, cats: [] };
+  }
   try {
     iconList ||= (await (await fetch("/static/mdi/iconList.json")).json()).map((x) => ({ n: `mdi:${x.name}`, k: `${x.name} ${(x.keywords || []).join(" ")}`.toLowerCase() }));
   } catch {
@@ -39,7 +45,7 @@ const loadIcons = async () => {
 };
 
 class Studio extends LitElement {
-  static properties = { tab: { state: true }, sel: { state: true }, dash: { state: true }, note: { state: true }, busy: { state: true }, find: { state: true }, ask: { state: true }, drop: { state: true } };
+  static properties = { tab: { state: true }, sel: { state: true }, dash: { state: true }, note: { state: true }, busy: { state: true }, find: { state: true }, pick: { state: true }, ask: { state: true }, drop: { state: true } };
 
   constructor() {
     super();
@@ -282,14 +288,84 @@ class Studio extends LitElement {
     return html`<label class="c"><input type="checkbox" .checked=${!!value} @change=${(e) => { set(e.target.checked); this.touch(); }} /><span>${label}${help ? html`<small>${help}</small>` : nothing}</span></label>`;
   }
 
-  // Search box with suggestions: entities or icons. id keeps each open list apart.
-  combo(id, label, value, set, { type, domain, hint }) {
+  // The icon library: color icons by subject, and Home Assistant's own one-color icons.
+  // fallback is the icon that shows while none is chosen.
+  iconField(id, label, value, set, fallback = "") {
+    const pick = this.pick?.id === id ? this.pick : null;
+    const file = colorFile(value);
+    const choose = (v) => {
+      set(v);
+      this.pick = null;
+      this.touch();
+    };
+    const toggle = async () => {
+      if (pick) return (this.pick = null);
+      this.pick = { id, q: "", cat: value && !file ? "one" : "home", n: 120 };
+      await loadIcons();
+      this.requestUpdate();
+      await this.updateComplete;
+      // On a phone the keyboard would cover the icons, so only a mouse user starts in the search box.
+      if (matchMedia("(pointer:fine)").matches) this.renderRoot.querySelector(".lib input")?.focus();
+    };
+    return html`<div class="f"><span>${label}</span>
+      <div class="in"><button class="pick" aria-label=${label} aria-expanded=${String(!!pick)} @click=${toggle}>${value || fallback ? ico(value || fallback) : nothing}<span>${value ? value.split(":")[1].replace(/-/g, " ") : "Choose an icon"}</span>${pick ? I.up : I.down}</button>
+        ${value ? html`<button class="ib" title="Use the normal icon" aria-label=${`Clear ${label}`} @click=${() => choose("")}>${I.close}</button>` : nothing}</div>
+      ${pick ? this.library(pick, value, choose) : nothing}
+    </div>`;
+  }
+
+  library(pick, value, choose) {
+    if (!library || !iconList) return html`<div class="lib"><p>Loading the icons...</p></div>`;
+    const q = pick.q.toLowerCase().trim();
+    const words = q.replace(/^\w+:/, "").split(/[\s-]+/).filter(Boolean);
+    const all = [];
+    const paint = (c) => c.icons.map(([n, k]) => ({ v: `ns${c.kind}:${n}`, t: c.kind === "flag" ? k.replace("flag country ", "") : n.replace(/-/g, " "), k }));
+    if (words.length) {
+      const hit = (s) => words.every((w) => s.includes(w));
+      // Matches at the start of a word in the name first, then the rest.
+      const hits = library.cats.flatMap(paint).filter((x) => hit(`${x.t} ${x.k}`));
+      const first = (x) => (words.every((w) => ` ${x.t}`.includes(` ${w}`)) ? 0 : 1);
+      all.push(...hits.sort((a, b) => first(a) - first(b)), ...iconList.filter((x) => hit(x.k)).map((x) => ({ v: x.n, t: x.n })));
+    } else if (pick.cat === "one") all.push(...[...new Set([...ICONS, ...iconList.map((x) => x.n)])].map((n) => ({ v: n, t: n })));
+    else all.push(...paint(library.cats.find((c) => c.id === pick.cat) || library.cats[0] || { icons: [] }));
+    const more = (e) => {
+      const g = e.currentTarget;
+      if (all.length > pick.n && g.scrollTop + g.clientHeight > g.scrollHeight - 200) this.pick = { ...pick, n: pick.n + 120 };
+    };
+    const typed = pick.q.trim();
+    return html`<div class="lib" @keydown=${(e) => {
+        if (e.key === "Escape") { this.pick = null; e.stopPropagation(); }
+        if (e.key === "Enter" && e.target.localName === "input" && all[0]) choose(all[0].v);
+      }}>
+      <input type="text" aria-label="Search icons" autocomplete="off" placeholder=${`Search ${(Math.floor((library.count + iconList.length) / 100) * 100).toLocaleString("en-US")} icons`} .value=${pick.q} @input=${(e) => (this.pick = { ...pick, q: e.target.value, n: 120 })} />
+      <div class="cats">${[...library.cats, { id: "one", label: "One color" }].map((c) => html`<button class=${!q && c.id === pick.cat ? "on" : ""} aria-pressed=${String(!q && c.id === pick.cat)} @click=${() => (this.pick = { ...pick, q: "", cat: c.id, n: 120 })}>${c.label}</button>`)}</div>
+      ${/^(?!mdi:|ns)[a-z0-9]+:[a-z0-9_-]+$/i.test(typed) && ICON.test(typed) ? html`<button class="own" @click=${() => choose(typed)}>${ico(typed)} Use ${typed}</button>` : nothing}
+      <div class="grid" @scroll=${more}>${all.slice(0, pick.n).map((x) => html`<button title=${x.t} aria-label=${x.t} class=${x.v === value ? "on" : ""} @click=${() => choose(x.v)}>${ico(x.v)}</button>`)}</div>
+      ${all.length ? nothing : html`<p>No icon found. Try another word.</p>`}
+    </div>`;
+  }
+
+  // Give everything in the list a color icon that fits its name, or go back to one-color icons.
+  recolor(entries, on) {
+    for (const x of entries) {
+      if (on && !colorFile(x.get())) x.set(colorIcon(x.name, x.other));
+      if (!on && colorFile(x.get())) x.set(x.group ? plainIcon(x.name) : "");
+    }
+    this.touch();
+  }
+
+  recolorButton(entries) {
+    if (!entries.length) return nothing;
+    const on = entries.some((x) => !colorFile(x.get()));
+    return html`<button @click=${() => this.recolor(entries, on)}>${ico(on ? "nsemoji:artist-palette" : "mdi:palette-outline")} ${on ? "Use color icons" : "Use one-color icons"}</button>`;
+  }
+
+  // Search box with suggestions: entities. id keeps each open list apart.
+  combo(id, label, value, set, { domain, hint }) {
     const open = this.find?.id === id;
     const q = open ? this.find.q.toLowerCase().trim() : "";
     let hits = [];
-    if (open && type === "icon") {
-      hits = (q ? (iconList || []).filter((x) => x.k.includes(q.replace(/^mdi:/, ""))) : ICONS.map((n) => ({ n }))).slice(0, 48).map((x) => ({ v: x.n, icon: x.n }));
-    } else if (open) {
+    if (open) {
       const words = q.split(/\s+/);
       for (const [eid, s] of Object.entries(getHass().states)) {
         if (domain && !eid.startsWith(`${domain}.`)) continue;
@@ -304,13 +380,12 @@ class Studio extends LitElement {
       this.find = null;
       this.touch();
     };
-    const shown = open ? this.find.q : type === "icon" ? value : value && (getHass().states[value]?.attributes.friendly_name || value);
+    const shown = open ? this.find.q : value && (getHass().states[value]?.attributes.friendly_name || value);
     return html`<div class="f combo"><span>${label}</span>
       <div class="in">
-        ${type === "icon" && value ? html`<ha-icon .icon=${value}></ha-icon>` : nothing}
         <input type="text" aria-label=${label} autocomplete="off" .value=${shown || ""} placeholder=${hint || ""}
-          @focus=${(e) => { this.find = { id, q: "" }; e.target.select(); if (type === "icon") loadIcons().then(() => this.requestUpdate()); }}
-          @input=${(e) => { this.find = { id, q: e.target.value }; if (type === "icon" && ICON.test(e.target.value)) { set(e.target.value); this.touch(); } }}
+          @focus=${(e) => { this.find = { id, q: "" }; e.target.select(); }}
+          @input=${(e) => { this.find = { id, q: e.target.value }; }}
           @keydown=${(e) => {
             if (e.key === "Escape") { this.find = null; e.stopPropagation(); }
             if (e.key === "Enter" && hits[0]) choose(hits[0].v);
@@ -319,8 +394,8 @@ class Studio extends LitElement {
         ${value ? html`<button class="ib" title="Clear" aria-label=${`Clear ${label}`} @click=${() => choose("")}>${I.close}</button>` : nothing}
       </div>
       ${open
-        ? html`<div class=${type === "icon" ? "hits icons" : "hits"} @pointerdown=${(e) => e.preventDefault()}>
-            ${hits.map((h) => html`<button title=${h.v} aria-label=${h.name || h.v} @click=${() => choose(h.v)}>${h.icon ? html`<ha-icon .icon=${h.icon}></ha-icon>` : html`<b>${h.name}</b><small>${h.v} · ${h.state}</small>`}</button>`)}
+        ? html`<div class="hits" @pointerdown=${(e) => e.preventDefault()}>
+            ${hits.map((h) => html`<button title=${h.v} aria-label=${h.name} @click=${() => choose(h.v)}><b>${h.name}</b><small>${h.v} · ${h.state}</small></button>`)}
             ${hits.length ? nothing : html`<p>Nothing found</p>`}</div>`
         : nothing}
     </div>`;
@@ -377,7 +452,7 @@ class Studio extends LitElement {
           this.touch();
         }}><option value="" ?selected=${!home}>The menu itself</option>${groups.map((g) => html`<option value=${g.id} ?selected=${home === g}>${g.name || "Group"}</option>`)}</select></label>` : nothing}
       ${dashboard ? this.check("Show this dashboard's tabs under it", it.views, (v) => { it.views = v; if (v) core.open = { ...core.open, [key]: true }; }, "Adds a small arrow that opens its tabs right in the menu") : nothing}
-      ${this.combo(`${key}i`, "Icon", it.icon, (v) => (it.icon = v), { type: "icon", hint: "Search 7,000 icons" })}
+      ${this.iconField(`${key}i`, "Icon", it.icon, (v) => (it.icon = v), this.iconOf(it))}
       ${this.colors(it)}
       ${this.liveFields(key, it, it.t === "group")}
       <div class="acts">
@@ -400,7 +475,7 @@ class Studio extends LitElement {
       }
       core.open = { ...core.open, [keyOf(g)]: true };
       this.touch();
-    }}><ha-icon .icon=${this.iconOf(it)}></ha-icon>${this.titleOf(it)}</button>`;
+    }}>${ico(this.iconOf(it))}${this.titleOf(it)}</button>`;
     return html`<div class="f"><span>What goes in it (click to add or take out)</span><div class="chips">${g.items.map((i) => chip(i, true))}${others.map((i) => chip(i, false))}</div></div>`;
   }
 
@@ -413,7 +488,7 @@ class Studio extends LitElement {
       <div class=${`line ${at} ${d?.key === key ? "moving" : ""} ${it.t} ${this.sel === key ? "sel" : ""}`} data-key=${key} style=${it.c1 ? `--k:${it.c1}` : ""}>
         <span class="grip" title="Drag" @pointerdown=${(e) => this.dragStart(e, key)}>${I.drag}</span>
         <button class="name" aria-expanded=${String(this.sel === key)} @click=${() => { this.sel = this.sel === key ? null : key; }}>
-          <ha-icon .icon=${this.iconOf(it)}></ha-icon><span>${this.titleOf(it)}${missing ? html`<small>not available right now</small>` : nothing}</span>
+          ${ico(this.iconOf(it))}<span>${this.titleOf(it)}${missing ? html`<small>not available right now</small>` : nothing}</span>
           <i>${I.edit}</i>
         </button>
         ${it.t === "page" ? html`<button class="ib" title="Hide from the menu" aria-label=${`Hide ${this.titleOf(it)}`} @click=${() => this.hide(it)}>${I.eye}</button>` : nothing}
@@ -427,10 +502,10 @@ class Studio extends LitElement {
     const hidden = this.hiddenPages();
     return html`
       ${ideas.length ? html`<div class="idea"><div><b>Sort it for me</b><p>I can make ${ideas.map((i) => i.name).join(", ").replace(/, ([^,]*)$/, " and $1")} from what is in your menu. You can change anything afterwards.</p></div><button class="go" @click=${() => this.applyIdeas(ideas)}>Do it</button></div>` : nothing}
-      <div class="bar"><button @click=${this.addGroup}>+ New group</button><button @click=${this.addLink}>+ New link</button></div>
+      <div class="bar"><button @click=${this.addGroup}>+ New group</button><button @click=${this.addLink}>+ New link</button>${this.recolorButton(this.cfg.items.flatMap((g) => [g, ...(g.items || [])]).map((it) => ({ name: this.titleOf(it), group: it.t === "group", other: it.t === "group" ? "nsemoji:file-folder" : it.t === "link" ? "nsemoji:link" : undefined, get: () => it.icon, set: (v) => (it.icon = v) })))}</div>
       <p class="hint">Drag by the dots. Drop one item onto another to make a group. Click a name to change its color, icon and effects.</p>
       <ul>${this.cfg.items.map((it) => html`${this.row(it, false)}${it.t === "group" ? it.items.map((c) => this.row(c, true)) : nothing}`)}</ul>
-      ${hidden.length ? html`<h3>Not in the menu</h3><div class="chips">${hidden.map((x) => html`<button class="chip" title="Add to the menu" @click=${() => this.show(x.path)}><ha-icon .icon=${x.icon}></ha-icon>${x.title}</button>`)}</div>` : nothing}`;
+      ${hidden.length ? html`<h3>Not in the menu</h3><div class="chips">${hidden.map((x) => html`<button class="chip" title="Add to the menu" @click=${() => this.show(x.path)}>${ico(x.icon)}${x.title}</button>`)}</div>` : nothing}`;
   }
 
   /* ---- the dashboard tabs tab ---- */
@@ -444,7 +519,13 @@ class Studio extends LitElement {
     const views = core.viewsOf(path);
     const list = (views || []).map((v, i) => ({ v, i, k: viewKey(v, i) })).filter((x) => viewShown(x.v, hass.user?.id));
     const d = this.cfg.dash[path];
-    const edit = () => (this.cfg.dash[path] ||= { mode: "row", names: {}, groups: [] });
+    const edit = () => (this.cfg.dash[path] ||= { mode: "row", names: {}, icons: {}, groups: [] });
+    const tabIcon = (x) => d?.icons[x.k] || "";
+    const setTabIcon = (x, v) => {
+      if (v) edit().icons[x.k] = v;
+      else if (d) delete d.icons[x.k];
+    };
+    const loose = list.filter((x) => !d?.groups.some((g) => g.views.includes(x.k)));
     const add = () => {
       const g = { id: uid(), name: "New group", icon: "", c1: SWATCHES[(d?.groups.length || 0) * 3 % 12], c2: null, badge: "", alert: null, weather: "", views: [] };
       edit().groups.push(g);
@@ -469,21 +550,26 @@ class Studio extends LitElement {
               for (const o of d.groups) o.views = o.views.filter((k) => k !== x.k);
               if (!on) g.views.push(x.k);
               this.touch();
-            }}>${x.v.icon ? html`<ha-icon .icon=${x.v.icon}></ha-icon>` : nothing}${viewName(d, x.v, x.i)}</button>`;
+            }}>${viewIcon(d, x.v, x.i) ? ico(viewIcon(d, x.v, x.i)) : nothing}${viewName(d, x.v, x.i)}</button>`;
           };
           const free = list.filter((x) => g.views.includes(x.k) || !d.groups.some((o) => o.views.includes(x.k)));
           const mine = g.views.map((k) => list.find((x) => x.k === k)).filter(Boolean);
-          return html`<li><div class="line group ${this.sel === key ? "sel" : ""}" style=${g.c1 ? `--k:${g.c1}` : ""}><button class="name" aria-expanded=${String(this.sel === key)} @click=${() => (this.sel = this.sel === key ? null : key)}><ha-icon .icon=${g.icon || "mdi:tab"}></ha-icon><span>${g.name || "Group"}<small>${mine.length ? mine.map((x) => viewName(d, x.v, x.i)).join(", ") : "no tabs yet"}</small></span><i>${I.edit}</i></button></div>
+          return html`<li><div class="line group ${this.sel === key ? "sel" : ""}" style=${g.c1 ? `--k:${g.c1}` : ""}><button class="name" aria-expanded=${String(this.sel === key)} @click=${() => (this.sel = this.sel === key ? null : key)}>${ico(g.icon || "mdi:tab")}<span>${g.name || "Group"}<small>${mine.length ? mine.map((x) => viewName(d, x.v, x.i)).join(", ") : "no tabs yet"}</small></span><i>${I.edit}</i></button></div>
             ${this.sel === key ? html`<div class="card">
               ${this.text("Name", g.name, (v) => (g.name = v))}
               <div class="f"><span>Its sub-tabs (click to add or take out)</span><div class="chips">${free.map(chip)}</div></div>
-              ${mine.map((x) => this.text(`Label for ${viewName(null, x.v, x.i)}`, d.names[x.k], (v) => { if (v) d.names[x.k] = v; else delete d.names[x.k]; }, { hint: viewName(null, x.v, x.i) }))}
-              ${this.combo(`${key}i`, "Icon", g.icon, (v) => (g.icon = v), { type: "icon", hint: "Search 7,000 icons" })}
+              ${mine.map((x) => html`${this.text(`Label for ${viewName(null, x.v, x.i)}`, d.names[x.k], (v) => { if (v) d.names[x.k] = v; else delete d.names[x.k]; }, { hint: viewName(null, x.v, x.i) })}
+                ${this.iconField(`${key}${x.k}`, `Icon for ${viewName(null, x.v, x.i)}`, tabIcon(x), (v) => setTabIcon(x, v), x.v.icon || "")}`)}
+              ${this.iconField(`${key}i`, "Icon", g.icon, (v) => (g.icon = v))}
               ${this.colors(g)}
               ${this.liveFields(key, g, true)}
-              <div class="acts"><button class="bad" @click=${() => { d.groups.splice(n, 1); if (!d.groups.length) delete this.cfg.dash[path]; this.sel = null; this.touch(); }}>${I.bin} Remove group</button></div></div>` : nothing}</li>`;
+              <div class="acts"><button class="bad" @click=${() => { d.groups.splice(n, 1); this.sel = null; this.touch(); }}>${I.bin} Remove group</button></div></div>` : nothing}</li>`;
         })}</ul>
-        <div class="bar"><button @click=${add}>+ New tab group</button></div>`}`;
+        <div class="bar"><button @click=${add}>+ New tab group</button>${this.recolorButton([
+          ...(d?.groups || []).map((g) => ({ name: g.name, group: true, other: "nsemoji:card-index-dividers", get: () => g.icon, set: (v) => (g.icon = v) })),
+          ...list.map((x) => ({ name: viewName(d, x.v, x.i), get: () => tabIcon(x), set: (v) => setTabIcon(x, v) })),
+        ])}</div>
+        ${loose.length ? html`<h3>${d?.groups.length ? "Icons for the other tabs" : "Tab icons"}</h3>${loose.map((x) => this.iconField(`t:${path}:${x.k}`, viewName(null, x.v, x.i), tabIcon(x), (v) => setTabIcon(x, v), x.v.icon || ""))}` : nothing}`}`;
   }
 
   /* ---- looks ---- */
@@ -610,7 +696,11 @@ class Studio extends LitElement {
     .two{display:flex;gap:18px;margin-top:10px;font-size:13px}
     .in{display:flex;align-items:center;gap:6px}.in input{flex:1;min-width:0}.in .ib{width:36px}
     .hits{margin-top:4px;max-height:230px;overflow:auto;border:1px solid var(--divider-color);border-radius:10px}.hits button{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 12px;cursor:pointer}.hits b{font-weight:500}.hits button:hover{background:color-mix(in srgb,var(--primary-color) 15%,transparent)}.hits p{margin:12px}
-    .hits.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.hits.icons button{height:44px;padding:0;text-align:center}
+    .ss-pic{width:26px;height:26px;margin:0}.chip .ss-pic,.bar .ss-pic{width:20px;height:20px}
+    .pick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;border:1px solid var(--divider-color);border-radius:10px;background:none;cursor:pointer;text-align:start}.pick span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick span::first-letter{text-transform:uppercase}
+    .lib{margin-top:6px;padding:10px;border:1px solid var(--divider-color);border-radius:12px}.lib p{margin:12px 4px}
+    .cats{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cats button,.own{border:1px solid var(--divider-color);background:none;border-radius:16px;min-height:32px;padding:0 10px;font-size:12.5px;cursor:pointer}.cats .on{background:var(--primary-color);color:var(--text-primary-color,#fff);border-color:transparent}.own{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));max-height:300px;overflow:auto;overscroll-behavior:contain}.grid button{height:46px;padding:0;border:0;border-radius:10px;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}.grid button:hover{background:color-mix(in srgb,var(--primary-color) 18%,transparent)}.grid .on{box-shadow:inset 0 0 0 2px var(--primary-color)}.grid .ss-pic{width:30px;height:30px}
     .row3{display:flex;gap:8px;align-items:center;margin:-6px 0 14px}.row3 input[type=number]{width:90px}
     .acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{padding:0 12px;font-size:13px}
     .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid var(--divider-color);background:none;border-radius:9px;min-height:36px;padding:0 12px;cursor:pointer}.seg .on{background:var(--primary-color);color:var(--text-primary-color,#fff);border-color:transparent}

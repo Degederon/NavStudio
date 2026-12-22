@@ -1,6 +1,6 @@
 import { html, nothing } from "lit";
-import { addStyles, applyStyle, badgeEl, CHEV, core, fly, here, live, rowStyle, spot } from "./core.js";
-import { FIXED, keyOf, placed, viewKey, viewName, viewShown } from "./model.js";
+import { addStyles, applyStyle, badgeEl, CHEV, core, fly, here, ico, live, rowStyle, spot } from "./core.js";
+import { FIXED, keyOf, placed, viewIcon, viewKey, viewName, viewShown } from "./model.js";
 import { SIDEBAR_CSS } from "./styles.js";
 import { openStudio } from "./studio.js";
 
@@ -32,7 +32,7 @@ function childrenOfDash(hass, path) {
     const href = `/${path}/${v.path || i}`;
     const g = tabs.find((x) => x.views.includes(viewKey(v, i)));
     return {
-      key: `v:${href}`, href, title: viewName(core.active.dash[path], v, i), icon: v.icon || "mdi:circle-small", kids: [],
+      key: `v:${href}`, href, title: viewName(core.active.dash[path], v, i), icon: viewIcon(core.active.dash[path], v, i) || "mdi:circle-small", kids: [],
       it: { c1: g?.c1, c2: g?.c2 }, active: at === href || (at === `/${path}` && i === shown[0].i),
     };
   });
@@ -115,7 +115,7 @@ export function renderPanels(sb, panels, selected) {
         aria-current=${act ? "page" : nothing}
         @click=${e.group ? toggle : nothing}
       >
-        <ha-icon class="ss-ic" slot="start" .icon=${e.icon}></ha-icon>
+        ${ico(e.icon, "ss-ic", "start")}
         <span class="item-text" slot="headline">${e.title}</span>
         <div class="ss-end" slot="end">
           ${badgeEl(l.badge)}
