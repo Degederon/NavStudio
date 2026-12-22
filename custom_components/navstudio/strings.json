@@ -1,0 +1,14 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NavStudio",
+        "description": "Adds folding groups to the sidebar and sub-tabs to your dashboards, with colors, effects and live badges. After this, refresh your browser and select the palette button at the top of the sidebar."
+      }
+    },
+    "abort": {
+      "already_configured": "NavStudio is already set up.",
+      "single_instance_allowed": "NavStudio is already set up."
+    }
+  }
+}

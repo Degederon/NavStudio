@@ -1,0 +1,235 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/icon.png" alt="NavStudio icon" width="96">
+
+# NavStudio
+
+**Folding sidebar menus and dashboard sub-tabs for Home Assistant, with color and motion.**
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Version](https://img.shields.io/badge/version-1.0.0-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
+[![Languages](https://img.shields.io/badge/languages-English-2E9E6B.svg)](custom_components/navstudio/translations)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Degederon/NavStudio/blob/main/LICENSE)
+
+<p>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=NavStudio&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open this repository in HACS."></a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=navstudio"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open your Home Assistant instance and start setting up NavStudio."></a>
+</p>
+
+</div>
+
+Created by Degederon as a concept Home Assistant navigation application. Be sure to post your [comments and feedback](https://github.com/Degederon/NavStudio/issues)!
+
+NavStudio tidies up Home Assistant navigation. Group sidebar items into folding menus, give dashboard tabs their own sub-tabs, and add colors, glows and animations. Live badges can show the temperature or flash an alert. Set it all up by pointing and clicking, with no YAML.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/01-groups-and-sub-tabs.jpg" alt="Home Assistant with colored sidebar groups, live snow in the Weather group, and a second row of sub-tabs above a dashboard" width="100%">
+</p>
+
+## Contents
+
+- [Features](#features)
+- [Take a tour](#take-a-tour)
+- [Requirements](#requirements)
+- [Step-by-step setup](#step-by-step-setup)
+- [Using NavStudio](#using-navstudio)
+- [Looks and effects](#looks-and-effects)
+- [Live badges and alerts](#live-badges-and-alerts)
+- [Layouts for each person](#layouts-for-each-person)
+- [Troubleshooting](#troubleshooting)
+- [Removing NavStudio](#removing-navstudio)
+- [Comments and feedback](#comments-and-feedback)
+- [Privacy](#privacy)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Features
+
+| Feature | Description |
+|---|---|
+| **Folding sidebar groups** | Put any sidebar item in a group that opens and closes: dashboards, apps, built-in pages and your own links. |
+| **Dashboard sub-tabs** | Group the tabs across the top of a dashboard. Sub-tabs show in a second row or a drop-down menu. |
+| **Dashboard tabs in the sidebar** | A dashboard can list its tabs right under its name in the sidebar. |
+| **Sort it for me** | One click makes a first set of groups, such as Weather, Family and Admin, from what is in your sidebar. |
+| **Six looks** | Clean, Neon, Aurora, Glass, Sunset and Candy, with **Surprise me** for a random mix. |
+| **Your own colors and effects** | Colors and gradients for every group, plus shapes, glows, moving borders, hover effects and icon animations. |
+| **Live badges** | Show a temperature, a count or an open door next to any item. |
+| **Animated weather** | Rain, snow, sun, clouds, fog or stars move inside a group to match the weather outside. |
+| **Alerts** | A group flashes while something is on, off, too high or too low. |
+| **Live preview** | The sidebar and tabs change as you edit. Nothing is kept until you select **Save**. |
+| **A layout for each person** | Everyone can arrange their own. An admin can set a starting layout for the home. |
+| **Motion control** | Full, calm or off. It also honors your device's reduced motion setting. |
+
+## Take a tour
+
+All pictures are of NavStudio in Home Assistant with example dashboards.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/02-drop-down.jpg" alt="Sub-tabs in a drop-down menu" width="100%"><br><sub><b>Drop-down sub-tabs.</b> The Clean look, with a dashboard's rooms behind one tab.</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/03-editor.jpg" alt="The NavStudio editor" width="100%"><br><sub><b>The editor.</b> Drag items, or click them in and out of a group. The menu changes as you go.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/04-looks.jpg" alt="The Looks page of the editor" width="100%"><br><sub><b>Looks.</b> Six ready-made styles, or mix your own. <b>Surprise me</b> picks one for you.</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/05-neon.jpg" alt="The Neon look in dark mode" width="100%"><br><sub><b>Neon.</b> Outlined groups, with a light racing around the open page.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/06-alert-and-weather.jpg" alt="A flashing alert and live weather in the sidebar" width="100%"><br><sub><b>Weather and alerts.</b> Rain falls in the Weather group, and Admin flashes red while the stove is on.</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/07-sunset.jpg" alt="The Sunset look in dark mode" width="100%"><br><sub><b>Sunset.</b> Folder-shaped tabs in the sidebar and across the top.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/08-icons-only.jpg" alt="A group opening beside the icons-only sidebar" width="100%"><br><sub><b>Icons only.</b> With the sidebar shrunk to icons, a group opens beside it.</sub></td>
+<td width="50%" valign="top"><img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/09-phone.jpg" alt="NavStudio on a phone" width="100%"><br><sub><b>On a phone.</b> Sub-tabs under the tabs, and the same groups in the menu.</sub></td>
+</tr>
+</table>
+
+## Requirements
+
+- Home Assistant **2026.12** or later. Install through the built-in **Marketplace**.
+- A current browser. NavStudio was tested in Chrome, at computer and phone sizes.
+- Don't use it together with another add-on that changes the sidebar, such as Easy Sidebar Pro.
+
+## Step-by-step setup
+
+Follow these parts in order. Each one only needs doing once.
+
+### Part 1: Install NavStudio
+
+**Using the Marketplace**
+
+1. Go to **Settings → Marketplace**.
+2. The first time, read the community-content warning and confirm.
+3. Choose **Add via link**.
+4. Paste `https://github.com/Degederon/NavStudio` into **GitHub link**.
+5. Set **Type** to **Integration**, then select **Add**.
+6. Open **NavStudio** and select **Install**.
+7. Restart Home Assistant: go to **Settings → System**, select the power icon in the top right, then **Restart Home Assistant**.
+
+**Manual installation**
+
+1. Download this repository as a ZIP: on [the repository page](https://github.com/Degederon/NavStudio), select **Code → Download ZIP**, and unzip it.
+2. Copy the `custom_components/navstudio` folder into the `custom_components` folder inside your Home Assistant `config` folder. Create `custom_components` if it doesn't exist.
+3. Restart Home Assistant.
+
+### Part 2: Turn on the integration
+
+Installing downloads the files; adding the integration switches it on.
+
+1. Go to **Settings → Devices & services**.
+2. Select **+ Add integration** (bottom right).
+3. Search for **NavStudio**, select it, then select **Submit**.
+
+### Part 3: Refresh the page
+
+Your browser has to load NavStudio once. After installing, and after every update:
+
+- **Computer:** press **Ctrl + Shift + R** (Mac: **Cmd + Shift + R**) on any Home Assistant page.
+- **Companion app (phone or tablet):** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+
+To check it worked: a **palette button** appears at the top of the sidebar, next to the title.
+
+### Part 4: Make your first groups
+
+1. Select the **palette button**.
+2. If **Sort it for me** is offered, select **Do it**. Or select **+ New group** and click the items that go in it.
+3. Open the **Looks** page and pick a style.
+4. Select **Save**.
+
+## Using NavStudio
+
+### Sidebar groups
+
+- Select a group's name to open or close it. Each device remembers what you left open.
+- In the editor, drag items by the dots. Drop one item onto another to make a group.
+- Click an item in the editor to change its name, icon, color, badge or alert.
+- The eye hides an item. Hidden items are listed at the bottom of the editor, ready to put back.
+- **+ New link** adds a Home Assistant page or a web address, such as your router.
+
+### Dashboard sub-tabs
+
+1. In the editor, open **Dashboard tabs** and choose a dashboard. It needs at least two tabs.
+2. Select **+ New tab group** and give it a name.
+3. Click the tabs that go in it. You can give each sub-tab its own label.
+4. Under **Sub-tabs show as**, choose a second row or a drop-down menu.
+
+While you edit the dashboard itself, Home Assistant shows its normal tabs.
+
+### Dashboard tabs in the sidebar
+
+In the editor, click a dashboard and turn on **Show this dashboard's tabs under it**. A small arrow then opens its tabs in the sidebar.
+
+## Looks and effects
+
+| Choice | Options |
+|---|---|
+| **Shape** | Rounded, pill, square or folder tab |
+| **Group headers** | Plain, soft tint, solid color, gradient, glass or outline |
+| **Open page effect** | Side bar, glow, pulse, shimmer, flowing color, racing border or none |
+| **When you point at it** | Slide, lift, zoom, spotlight, tilt or nothing |
+| **Icon movement** | Bounce, spin, wiggle, heartbeat, flip or none |
+| **Groups open with** | Slide, cascade, unfold or no animation |
+| **Menu background** | Your theme, color wash, gradient or moving aurora |
+| **Amount of motion** | Full, calm or off |
+
+## Live badges and alerts
+
+| Setting | What it does |
+|---|---|
+| **Live reading** | Shows an entity next to the name: a number with its unit, or a dot while it is on or open. |
+| **Animated weather** | On a group, choose a `weather` entity to show the temperature and paint the weather into the group. |
+| **Flash as an alert** | Flashes while an entity is on or off, or above or below a number you choose. A closed group also flashes for the items inside it. |
+
+## Layouts for each person
+
+Your layout belongs to your Home Assistant user, so it follows you to every device. On the editor's **More** page you can:
+
+- open only one group at a time, start with every group closed, or add a search box
+- save your layout to a file, or load one
+- go back to the original sidebar
+- as an admin, use your layout as the starting layout for everyone who hasn't made their own
+
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| There's no palette button | Check that the integration is added ([Part 2](#part-2-turn-on-the-integration)) and refresh as in [Part 3](#part-3-refresh-the-page). The button is hidden while the sidebar is shrunk to icons. |
+| **NavStudio** isn't in the **Add integration** list | Home Assistant hasn't restarted since installing. Restart it, then try again. |
+| The sidebar went back to normal after a Home Assistant update | The update may have changed how the sidebar is built, and NavStudio switched itself off. Check for a NavStudio update and [report it](https://github.com/Degederon/NavStudio/issues). |
+| Something looks wrong and you want NavStudio out of the way | Add `?navstudio=off` to the end of the address and open it. That page loads without NavStudio. |
+| Nothing moves | The device may have animations turned off, or **Amount of motion** is set to **Off**. |
+| An older tablet stutters | Set **Amount of motion** to **Calm** or **Off**, and **Menu background** to **Your theme**. |
+| It still looks like the old version after an update | Restart Home Assistant, then refresh as in [Part 3](#part-3-refresh-the-page). |
+
+## Removing NavStudio
+
+Go to **Settings → Devices & services → NavStudio**, open the **⋮** menu and select **Delete**. Refresh the page and the normal sidebar is back.
+
+## Comments and feedback
+
+NavStudio is a concept app, and your comments shape what comes next. Post them on the [Issues page](https://github.com/Degederon/NavStudio/issues):
+
+1. Go to the [Issues page](https://github.com/Degederon/NavStudio/issues) (you need a free GitHub account).
+2. Select **New issue**.
+3. Give it a short title, describe what you saw or would like, and select **Create**.
+
+When reporting a problem, include your Home Assistant version, your browser or app, and any red lines from the browser console.
+
+## Privacy
+
+- Everything runs inside your own Home Assistant and in your browser. NavStudio makes no internet requests, has no account, and sends no data or statistics anywhere.
+- Layouts are stored by Home Assistant with your user settings. Which groups are open is remembered in each browser.
+
+## Contributing
+
+Bug reports and pull requests are welcome. The script in `custom_components/navstudio/frontend` is built from `src`:
+
+```
+npm install
+npm run build
+npm test
+```
+
+## License
+
+[MIT](LICENSE) © 2026 Degederon

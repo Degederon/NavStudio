@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0
+- First release: folding groups for the Home Assistant sidebar, and sub-tabs for the tabs across the top of your dashboards.
+- Any sidebar item can go in a group: dashboards, apps, built-in pages and your own links. A dashboard can also list its tabs right in the sidebar.
+- Dashboard tabs can be grouped too, with their sub-tabs in a second row or a drop-down menu.
+- Six ready-made looks (Clean, Neon, Aurora, Glass, Sunset and Candy), plus your own colors, shapes, open-page effects, hover effects, icon animations and menu backgrounds.
+- Live badges, animated weather, and groups that flash while something needs attention.
+- A point-and-click editor with a live preview, drag and drop, and **Sort it for me** to make a first set of groups.
+- Each person has their own layout. An admin can set a starting layout for everyone.
+- If a Home Assistant update changes the sidebar or the tabs, NavStudio is built to switch that part off and leave the normal one in place.

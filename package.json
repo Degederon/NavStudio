@@ -1,0 +1,15 @@
+{
+  "name": "navstudio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Groups, sub-tabs, colors and effects for Home Assistant's left menu and dashboard tabs",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "node --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "lit": "^3.3.3"
+  }
+}
