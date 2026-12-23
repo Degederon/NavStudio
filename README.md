@@ -137,7 +137,8 @@ Installing downloads the files; adding the integration switches it on. If the Ma
 Your browser has to load NavStudio once. After installing, and after every update:
 
 - **Computer:** press **Ctrl + Shift + R** (Mac: **Cmd + Shift + R**) on any Home Assistant page.
-- **Companion app (phone or tablet):** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+- **iPhone or iPad app:** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+- **Android app:** go to **Settings → Companion app → Troubleshooting → Reset frontend cache**, then close and reopen the app.
 
 To check it worked: a **palette button** appears at the top of the sidebar, next to the title.
 
@@ -243,6 +244,8 @@ Select the palette button again at any time.
 | Keep a copy of your layout | **More → Save a copy to a file** |
 | Start over | **More → Go back to the original menu**, then **Yes, remove them** |
 
+**Don't hide Overview for now.** Because of a bug in version 1.1.0, it isn't listed under **Not in the menu** after you hide it. If you haven't saved yet, select **Cancel**, then **Discard changes**. If you have saved, load a copy of your layout from before, or start over as shown above.
+
 ## Using NavStudio
 
 ### Sidebar groups
@@ -250,7 +253,7 @@ Select the palette button again at any time.
 - Select a group's name to open or close it. Each device remembers what you left open.
 - In the editor, drag items by the dots. Drop one item onto another to make a group.
 - Click an item in the editor to change its name, icon, color, badge or alert.
-- The eye hides an item. Hidden items are listed at the bottom of the editor, ready to put back.
+- The eye hides an item. Hidden items are listed at the bottom of the editor, ready to put back. **Overview** is an exception for now: see the note under [Changing it later](#changing-it-later).
 - **+ New link** adds a Home Assistant page or a web address, such as your router.
 
 ### Dashboard sub-tabs
