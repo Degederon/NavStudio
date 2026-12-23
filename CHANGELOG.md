@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1
+- Fixed: after hiding **Overview**, it was missing from **Not in the menu**, so it could not be put back.
+
 ## 1.1.0
 - New: a library of 2,640 full-color icons, for sidebar groups, sidebar items, links, dashboard tabs and sub-tabs.
 - 96 of them are smart home icons drawn for NavStudio: stove, garage, thermostat, smart lock, robot vacuum, solar panel and more. 198 are weather icons that move.
