@@ -106,13 +106,16 @@ Follow these parts in order. Each one only needs doing once.
 
 **Using the Marketplace**
 
+The Marketplace is HACS, which has been part of Home Assistant since 2026.11.
+
 1. Go to **Settings → Marketplace**.
-2. The first time, read the community-content warning and confirm.
-3. Choose **Add via link**.
+2. The first time, read the warning, tick **I understand the risks and agree**, and select **Continue**.
+3. Select **Add from link**.
 4. Paste `https://github.com/Degederon/NavStudio` into **GitHub link**.
-5. Set **Type** to **Integration**, then select **Add**.
-6. Open **NavStudio** and select **Install**.
-7. Restart Home Assistant: go to **Settings → System**, select the power icon in the top right, then **Restart Home Assistant**.
+5. If a **Type** box shows, set it to **Integration**. Then select **Add**.
+6. The first time, Home Assistant asks you to **connect GitHub**. Select **Continue** and enter the code it shows on the GitHub page that opens. You need a free GitHub account.
+7. Open **NavStudio** and select **Install**.
+8. A first install needs no restart: carry on with Part 2. If Home Assistant says it needs a restart, which it does after an update, select **Restart Home Assistant** first.
 
 **Manual installation**
 
@@ -122,7 +125,7 @@ Follow these parts in order. Each one only needs doing once.
 
 ### Part 2: Turn on the integration
 
-Installing downloads the files; adding the integration switches it on.
+Installing downloads the files; adding the integration switches it on. If the Marketplace shows a **Set up** button after installing, you can use that instead.
 
 1. Go to **Settings → Devices & services**.
 2. Select **+ Add integration** (bottom right).
@@ -220,7 +223,7 @@ Your layout belongs to your Home Assistant user, so it follows you to every devi
 | Problem | Solution |
 |---|---|
 | There's no palette button | Check that the integration is added ([Part 2](#part-2-turn-on-the-integration)) and refresh as in [Part 3](#part-3-refresh-the-page). The button is hidden while the sidebar is shrunk to icons. |
-| **NavStudio** isn't in the **Add integration** list | Home Assistant hasn't restarted since installing. Restart it, then try again. |
+| **NavStudio** isn't in the **Add integration** list | Restart Home Assistant (**Settings → System**, power icon in the top right), then try again. After a manual installation this is always needed. |
 | The sidebar went back to normal after a Home Assistant update | The update may have changed how the sidebar is built, and NavStudio switched itself off. Check for a NavStudio update and [report it](https://github.com/Degederon/NavStudio/issues). |
 | Something looks wrong and you want NavStudio out of the way | Add `?navstudio=off` to the end of the address and open it. That page loads without NavStudio. |
 | Nothing moves | The device may have animations turned off, or **Amount of motion** is set to **Off**. |

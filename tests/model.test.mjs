@@ -65,6 +65,9 @@ test("color icons", () => {
   assert.equal(m.colorIcon("Stove"), "nshome:stove");
   assert.equal(m.colorIcon("MQTT Explorer"), "nshome:mqtt");
   assert.equal(m.colorIcon("Something else"), "nsglossy:apps");
+  // A short word inside a longer one is not a match.
+  for (const [name, icon] of [["Garden", "outside"], ["Den", "sofa"], ["Outdoor", "outside"], ["Front door", "front-door"], ["Theater", "television"], ["Heating", "home-climate"], ["Door lock", "smart-lock"]]) assert.equal(m.colorIcon(name), `nshome:${icon}`);
+  assert.equal(m.colorIcon("Clock"), "nsglossy:apps");
   const c = m.normalize({ items: [{ t: "page", path: "a", icon: "nshome:stove" }], dash: { x: { icons: { a: "nshome:stove", b: "javascript:1 2" } } } });
   assert.equal(c.items[0].icon, "nshome:stove");
   assert.deepEqual(c.dash.x.icons, { a: "nshome:stove" });
