@@ -33,6 +33,7 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 - [Take a tour](#take-a-tour)
 - [Requirements](#requirements)
 - [Step-by-step setup](#step-by-step-setup)
+- [Walkthrough: your first layout](#walkthrough-your-first-layout)
 - [Using NavStudio](#using-navstudio)
 - [Color icons](#color-icons)
 - [Looks and effects](#looks-and-effects)
@@ -146,6 +147,101 @@ To check it worked: a **palette button** appears at the top of the sidebar, next
 2. If **Sort it for me** is offered, select **Do it**. Or select **+ New group** and click the items that go in it.
 3. Open the **Looks** page and pick a style.
 4. Select **Save**.
+
+For each step with pictures, follow the [walkthrough](#walkthrough-your-first-layout) below.
+
+## Walkthrough: your first layout
+
+This walkthrough starts from a plain Home Assistant menu and ends with colored groups, sub-tabs, a live temperature and an alert. The pictures use an example home, so your own names will differ. The red numbers in the pictures match the numbers in the text.
+
+You can't break anything while you try things out. The menu changes as you click, but nothing is kept until you select **Save**.
+
+### 1. Open NavStudio
+
+Select the **palette button** at the top of the sidebar, next to the title. On a phone, open the menu with **☰** first.
+
+Everything in NavStudio is behind this button. The NavStudio page under **Settings → Devices & services** has no options, and that is normal.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/01-palette-button.jpg" alt="A plain Home Assistant sidebar with the palette button marked at the top" width="100%">
+
+### 2. Let NavStudio sort your menu
+
+In the **Sort it for me** box, select **Do it**. NavStudio makes groups such as Weather, Family and Admin from what is in your menu.
+
+If you don't see the box, NavStudio found nothing it could group. Go on to step 3 and make a group yourself.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/02-sort-it-for-me.jpg" alt="The NavStudio editor with the Do it button marked" width="100%">
+
+### 3. Make a group of your own
+
+1. Select **+ New group**.
+2. Type a name, such as `Outside`.
+3. Click the items that go in it. Blue items are in the group. Click one again to take it out.
+4. Pick a color.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/03-new-group.jpg" alt="Making a group called Outside with Garage and Garden in it, in green" width="100%">
+
+### 4. Choose icons
+
+Select the box under **Icon** to open the icon library. Then:
+
+1. Type a word, such as `garden`.
+2. Click the icon you like.
+
+To give the whole menu color icons at once, scroll up and select **Use color icons**. The same button turns them back to one color.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/04-icon.jpg" alt="Searching the icon library for garden" width="100%">
+
+### 5. Group the tabs of a dashboard
+
+This works on any dashboard with at least two tabs. If yours has only one, skip to step 6.
+
+1. Open **Dashboard tabs**. Choose your dashboard, then select **+ New tab group**.
+2. Type a name, such as `Rooms`.
+3. Click the tabs that go in it.
+
+The tabs move into a second row under **Rooms**. For a drop-down menu instead, change **Sub-tabs show as**.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/05-sub-tabs.jpg" alt="Living room, Kitchen and Bedroom grouped under one Rooms tab" width="100%">
+
+### 6. Pick a look
+
+1. Open **Looks**.
+2. Click a style. This example uses **Aurora**.
+
+Try a few, or select **Surprise me**. **Back to plain** undoes the style and keeps your groups.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/06-looks.jpg" alt="The Looks page with Aurora chosen" width="100%">
+
+### 7. Add a live reading and an alert, then save
+
+Go back to **Left menu**, click the name of an item, and scroll down in its box.
+
+1. Under **Live reading**, type part of a sensor's name and click it in the list. Its value shows next to the item.
+2. Under **Flash as an alert**, choose something to watch, such as a stove or a door. Below it, choose when to flash: while it is on or off, or above or below a number.
+3. Select **Save**.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/07-live-and-save.jpg" alt="A living room temperature and a stove alert set on My Home, with the Save button marked" width="100%">
+
+### The result
+
+Click a group's name to open or close it. Here the stove is on, so **My Home** flashes red, and rain falls in the **Weather** group because it is raining outside.
+
+<img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/08-result.jpg" alt="The finished sidebar with colored groups, sub-tabs, a live temperature and a flashing alert" width="100%">
+
+### Changing it later
+
+Select the palette button again at any time.
+
+| To do this | Do this in the editor |
+|---|---|
+| Move an item | Drag it by the dots, or click its name and use **Up** and **Down** |
+| Make a group quickly | Drop one item onto another |
+| Hide an item | Click the eye next to it |
+| Bring a hidden item back | Click it under **Not in the menu**, at the bottom of **Left menu** |
+| Leave without keeping your changes | **Cancel**, then **Discard changes** |
+| Keep a copy of your layout | **More → Save a copy to a file** |
+| Start over | **More → Go back to the original menu**, then **Yes, remove them** |
 
 ## Using NavStudio
 
