@@ -1,7 +1,7 @@
 import { css, html, LitElement, nothing, unsafeCSS } from "lit";
 import { core, getHass, homeAssistant, ico, iconUrl } from "./core.js";
 import {
-  clone, colorFile, colorIcon, DEFAULT_STYLE, find, HEX, ICON, keyOf, LOOKS, move, newGroup, newPage, normalize, nudge, paint, placed, plainIcon, safeUrl, shift, suggest, uid, viewIcon, viewKey, viewName, viewShown,
+  canReturn, clone, colorFile, colorIcon, DEFAULT_STYLE, find, HEX, ICON, keyOf, LOOKS, move, newGroup, newPage, normalize, nudge, paint, placed, plainIcon, safeUrl, shift, suggest, uid, viewIcon, viewKey, viewName, viewShown,
 } from "./model.js";
 import { isDashboard, panelIcon, panelTitle } from "./sidebar.js";
 import { LOOK_CSS } from "./styles.js";
@@ -156,7 +156,7 @@ class Studio extends LitElement {
   hiddenPages() {
     const done = placed(this.cfg);
     return Object.values(getHass().panels)
-      .filter((x) => x.title && !["config", "profile", "notfound"].includes(x.url_path) && x.show_in_sidebar !== false && !done.has(x.url_path) && !x.url_path.startsWith("_"))
+      .filter((x) => canReturn(x, this.cfg, done))
       .map((x) => ({ path: x.url_path, title: panelTitle(getHass(), x), icon: panelIcon(x) }))
       .sort((a, b) => a.title.localeCompare(b.title));
   }

@@ -73,3 +73,12 @@ test("color icons", () => {
   assert.deepEqual(c.dash.x.icons, { a: "nshome:stove" });
   assert.deepEqual(m.normalize({ dash: { x: { groups: [{ views: ["a"] }] } } }).dash.x.icons, {});
 });
+test("a hidden page can always come back", () => {
+  const cfg = m.normalize({ items: [page("map")], hidden: ["home", "energy"] });
+  const back = (url_path, title, show_in_sidebar) => m.canReturn({ url_path, title, show_in_sidebar }, cfg, m.placed(cfg));
+  assert.equal(back("home", "home", false), true);
+  assert.equal(back("energy", "energy", true), true);
+  assert.equal(back("map", "Map", true), false);
+  assert.equal(back("light", "light", false), false);
+  assert.equal(back("profile", null, true), false);
+});

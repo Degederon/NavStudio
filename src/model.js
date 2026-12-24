@@ -1,6 +1,11 @@
 // Pure data helpers: no DOM, no Home Assistant imports, so they can be tested on their own.
 export const VERSION = 1;
 export const FIXED = ["profile", "config", "notfound"];
+
+// Pages the editor offers to put in the menu. Home Assistant marks its Overview page as
+// "not in the sidebar" even while it shows it there, so a page the person hid always counts.
+export const canReturn = (p, cfg, done) =>
+  !!p.title && !FIXED.includes(p.url_path) && !p.url_path.startsWith("_") && !done.has(p.url_path) && (p.show_in_sidebar !== false || cfg.hidden.includes(p.url_path));
 export const HEX = /^#[0-9a-f]{6}$/i;
 export const ICON = /^[a-z0-9]+:[a-z0-9_-]+$/i;
 const ENTITY = /^[a-z0-9_]+\.[a-z0-9_]+$/;

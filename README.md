@@ -8,7 +8,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.1.0-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.1-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English-2E9E6B.svg)](custom_components/navstudio/translations)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Degederon/NavStudio/blob/main/LICENSE)
 
@@ -94,7 +94,7 @@ All pictures are of NavStudio in Home Assistant with example dashboards.
 
 ## Requirements
 
-- Home Assistant **2026.12** or later. Install through the built-in **Marketplace**.
+- Home Assistant **2026.12** or later. NavStudio isn't in the Marketplace list yet, so you add it as a **custom repository** by pasting its link.
 - A current browser. NavStudio was tested in Chrome, at computer and phone sizes.
 - Don't use it together with another add-on that changes the sidebar, such as Easy Sidebar Pro.
 
@@ -104,9 +104,9 @@ Follow these parts in order. Each one only needs doing once.
 
 ### Part 1: Install NavStudio
 
-**Using the Marketplace**
+**As a custom repository (recommended)**
 
-The Marketplace is HACS, which has been part of Home Assistant since 2026.11.
+NavStudio isn't in the Marketplace list yet, so searching there won't find it. You add it once with its GitHub link, and the Marketplace then installs and updates it like anything else. The Marketplace is HACS, which has been part of Home Assistant since 2026.11.
 
 1. Go to **Settings → Marketplace**.
 2. The first time, read the warning, tick **I understand the risks and agree**, and select **Continue**.
@@ -114,7 +114,7 @@ The Marketplace is HACS, which has been part of Home Assistant since 2026.11.
 4. Paste `https://github.com/Degederon/NavStudio` into **GitHub link**.
 5. If a **Type** box shows, set it to **Integration**. Then select **Add**.
 6. The first time, Home Assistant asks you to **connect GitHub**. Select **Continue** and enter the code it shows on the GitHub page that opens. You need a free GitHub account.
-7. Open **NavStudio** and select **Install**.
+7. NavStudio now shows in your Marketplace. Open it and select **Install**.
 8. A first install needs no restart: carry on with Part 2. If Home Assistant says it needs a restart, which it does after an update, select **Restart Home Assistant** first.
 
 **Manual installation**
@@ -136,7 +136,8 @@ Installing downloads the files; adding the integration switches it on. If the Ma
 Your browser has to load NavStudio once. After installing, and after every update:
 
 - **Computer:** press **Ctrl + Shift + R** (Mac: **Cmd + Shift + R**) on any Home Assistant page.
-- **Companion app (phone or tablet):** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+- **iPhone or iPad app:** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+- **Android app:** go to **Settings → Companion app → Troubleshooting → Reset frontend cache**, then close and reopen the app.
 
 To check it worked: a **palette button** appears at the top of the sidebar, next to the title.
 
