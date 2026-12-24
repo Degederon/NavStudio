@@ -136,7 +136,8 @@ Installing downloads the files; adding the integration switches it on. If the Ma
 Your browser has to load NavStudio once. After installing, and after every update:
 
 - **Computer:** press **Ctrl + Shift + R** (Mac: **Cmd + Shift + R**) on any Home Assistant page.
-- **Companion app (phone or tablet):** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+- **iPhone or iPad app:** go to **Settings → Companion app → Debugging → Reset frontend cache**, then close and reopen the app.
+- **Android app:** go to **Settings → Companion app → Troubleshooting → Reset frontend cache**, then close and reopen the app.
 
 To check it worked: a **palette button** appears at the top of the sidebar, next to the title.
 
