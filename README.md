@@ -23,6 +23,8 @@ Created by Degederon as a concept Home Assistant navigation application. Be sure
 
 NavStudio tidies up Home Assistant navigation. Group sidebar items into folding menus, give dashboard tabs their own sub-tabs, and add colors, glows, animations and more than 2,600 color icons. Live badges can show the temperature or flash an alert. Set it all up by pointing and clicking, with no YAML.
 
+**▶ [Watch the NavStudio video on YouTube](https://www.youtube.com/watch?v=pF6AqURdAdg)**
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/tour/01-groups-and-sub-tabs.jpg" alt="Home Assistant with colored sidebar groups, live snow in the Weather group, and a second row of sub-tabs above a dashboard" width="100%">
 </p>
@@ -66,6 +68,8 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 | **Motion control** | Full, calm or off. It also honors your device's reduced motion setting. |
 
 ## Take a tour
+
+**▶ [Watch the video on YouTube](https://www.youtube.com/watch?v=pF6AqURdAdg)**, or look through the pictures below.
 
 All pictures are of NavStudio in Home Assistant with example dashboards.
 
