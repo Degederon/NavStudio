@@ -165,6 +165,9 @@ export function afterUpdate(sb) {
       e.stopPropagation();
       openStudio(sb);
     });
+    // Home Assistant watches this bar for a long press and cancels every touch on it, so the
+    // button would never get its click. Keep touches on the button to itself.
+    for (const t of ["touchstart", "touchend", "touchcancel"]) b.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
     menu.appendChild(b);
   }
 }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.2
+- Fixed: on phones and tablets, tapping the palette button did nothing, so the NavStudio editor could not be opened by touch.
+
 ## 1.1.1
 - Fixed: after hiding **Overview**, it was missing from **Not in the menu**, so it could not be put back.
 
