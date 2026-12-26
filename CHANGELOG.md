@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+- New: on phones and tablets, the news tickers of [HATickerSec](https://github.com/Degederon/HATickerSec) use up to 10% of the screen, so the sidebar keeps its pages. NavStudio detects the device by itself. Computers keep the size set in HATickerSec.
+- The setting is on the editor's **More** page, under **Phones and tablets**, and is on by default. Off, the tickers use up to 50%.
+
 ## 1.1.2
 - Fixed: on phones and tablets, tapping the palette button did nothing, so the NavStudio editor could not be opened by touch.
 

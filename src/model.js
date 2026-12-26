@@ -32,7 +32,7 @@ export const LOOKS = {
 };
 
 export const DEFAULT_STYLE = { ...pick(LOOKS.clean), motion: "full", topTabs: true, tintIcons: true };
-export const DEFAULT_OPTS = { accordion: false, startFolded: false, counts: true, search: false };
+export const DEFAULT_OPTS = { accordion: false, startFolded: false, counts: true, search: false, smallTickers: true };
 
 function pick({ name, ...rest }) {
   return rest;
@@ -135,6 +135,15 @@ export function normalize(raw) {
     dash,
   };
 }
+
+/* ---- phones and tablets ---- */
+
+// An iPad calls itself a Mac, but no Mac has a touch screen.
+export const isMobile = ({ userAgent = "", maxTouchPoints = 0 }) =>
+  /Android|iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1);
+
+// How high the docked news tickers may be on a phone or tablet: a share of the screen, but always one whole bar.
+export const tickerRoom = (wanted, bar, screen, small) => Math.min(wanted, Math.max(bar, Math.round(screen * (small ? 0.1 : 0.5))));
 
 /* ---- arranging ---- */
 

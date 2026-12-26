@@ -634,6 +634,8 @@ class Studio extends LitElement {
       ${this.check("Start with every group closed", o.startFolded, (v) => (o.startFolded = v), "Otherwise each device remembers what you left open")}
       ${this.check("Show how many items a closed group holds", o.counts, (v) => (o.counts = v))}
       ${this.check("Search box at the top of the menu", o.search, (v) => (o.search = v))}
+      <h3>Phones and tablets</h3>
+      ${this.check("Keep the HATickerSec news tickers small", o.smallTickers, (v) => (o.smallTickers = v), "On: up to 10% of the screen, so the menu keeps its pages. Off: up to 50%. NavStudio detects phones and tablets by itself. Computers keep the size set in HATickerSec.")}
       <h3>Backup</h3>
       <div class="bar"><button @click=${download}>Save a copy to a file</button><button @click=${() => this.renderRoot.querySelector("#file").click()}>Load from a file</button><input id="file" type="file" accept=".json,application/json" hidden @change=${load} /></div>
       ${admin ? html`<h3>Everyone in your home</h3><p class="hint">People who have not made their own layout get this one.</p>

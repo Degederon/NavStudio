@@ -82,3 +82,21 @@ test("a hidden page can always come back", () => {
   assert.equal(back("light", "light", false), false);
   assert.equal(back("profile", null, true), false);
 });
+test("phones and tablets are recognized", () => {
+  const ua = (userAgent, maxTouchPoints = 0) => m.isMobile({ userAgent, maxTouchPoints });
+  assert.ok(ua("Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148", 5));
+  assert.ok(ua("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15", 5), "iPad");
+  assert.ok(ua("Mozilla/5.0 (Linux; Android 15; SM-X210) AppleWebKit/537.36 Chrome/140.0 Safari/537.36", 5), "Android tablet");
+  assert.ok(!ua("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15", 0), "Mac");
+  assert.ok(!ua("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36", 10), "PC with a touch screen");
+});
+test("ticker height on phones and tablets", () => {
+  assert.equal(m.tickerRoom(277, 38, 1180, true), 118);
+  assert.equal(m.tickerRoom(277, 38, 1180, false), 277);
+  assert.equal(m.tickerRoom(900, 38, 1180, false), 590);
+  assert.equal(m.tickerRoom(277, 38, 390, true), 39);
+  assert.equal(m.tickerRoom(277, 44, 390, true), 44, "one whole bar");
+  assert.equal(m.tickerRoom(0, 38, 844, true), 0, "no tickers");
+  assert.equal(m.normalize({ opts: {} }).opts.smallTickers, true);
+  assert.equal(m.normalize({ opts: { smallTickers: false } }).opts.smallTickers, false);
+});

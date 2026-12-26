@@ -1,6 +1,7 @@
 import { core, getHass, homeAssistant } from "./core.js";
 import { afterUpdate, renderPanels } from "./sidebar.js";
 import { syncTabs } from "./tabs.js";
+import { watchTickers } from "./tickers.js";
 
 const off = new URLSearchParams(location.search).get("navstudio") === "off";
 const status = (window.navStudio = { sidebar: "waiting", tabs: "waiting" });
@@ -111,6 +112,7 @@ if (off || status.loaded) {
       }
     });
   }
+  watchTickers();
   window.addEventListener("location-changed", moved);
   window.addEventListener("popstate", moved);
 }

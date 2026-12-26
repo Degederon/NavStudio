@@ -8,7 +8,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.1.2-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English-2E9E6B.svg)](custom_components/navstudio/translations)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Degederon/NavStudio/blob/main/LICENSE)
 
@@ -315,6 +315,7 @@ The color icons are for the sidebar, tabs and sub-tabs. Cards inside your dashbo
 Your layout belongs to your Home Assistant user, so it follows you to every device. On the editor's **More** page you can:
 
 - open only one group at a time, start with every group closed, or add a search box
+- keep the [HATickerSec](https://github.com/Degederon/HATickerSec) news tickers to 10% of the screen on phones and tablets (on by default; off, up to 50%)
 - save your layout to a file, or load one
 - go back to the original sidebar
 - as an admin, use your layout as the starting layout for everyone who hasn't made their own
@@ -327,6 +328,7 @@ Your layout belongs to your Home Assistant user, so it follows you to every devi
 | **NavStudio** isn't in the **Add integration** list | Restart Home Assistant (**Settings → System**, power icon in the top right), then try again. After a manual installation this is always needed. |
 | The sidebar went back to normal after a Home Assistant update | The update may have changed how the sidebar is built, and NavStudio switched itself off. Check for a NavStudio update and [report it](https://github.com/Degederon/NavStudio/issues). |
 | Something looks wrong and you want NavStudio out of the way | Add `?navstudio=off` to the end of the address and open it. That page loads without NavStudio. |
+| The menu shows few or no pages on a phone or tablet, with HATickerSec installed | Open the editor's **More** page and turn on **Keep the HATickerSec news tickers small**. |
 | Nothing moves | The device may have animations turned off, or **Amount of motion** is set to **Off**. |
 | An older tablet stutters | Set **Amount of motion** to **Calm** or **Off**, and **Menu background** to **Your theme**. |
 | It still looks like the old version after an update | Restart Home Assistant, then refresh as in [Part 3](#part-3-refresh-the-page). |
