@@ -61,7 +61,7 @@ export function syncTabs(root) {
     }
     if (box.nextElementSibling !== first) first.before(box);
     keep.add(box);
-    const inside = html`${g.icon ? ico(g.icon, "ss-ic") : nothing}<span>${g.name || "Group"}</span>${badgeEl(l.badge)}`;
+    const inside = html`${g.icon ? ico(g.icon, "ss-ic", undefined, l.rest) : nothing}<span>${g.name || "Group"}</span>${badgeEl(l.badge)}`;
     const menu = dash.mode === "menu";
     const pop = (ev) => {
       const b = ev.currentTarget;

@@ -100,3 +100,22 @@ test("ticker height on phones and tablets", () => {
   assert.equal(m.normalize({ opts: {} }).opts.smallTickers, true);
   assert.equal(m.normalize({ opts: { smallTickers: false } }).opts.smallTickers, false);
 });
+test("moving icons", () => {
+  assert.equal(m.colorFile("nsliving:washer"), "living/washer");
+  assert.equal(m.colorFile("nsneon:fan"), "neon/fan");
+  assert.equal(m.movingIcon("living", "Laundry", "nshome:washer"), "nsliving:washer");
+  assert.equal(m.movingIcon("neon", "Laundry", "nsliving:washer"), "nsneon:washer", "from one set to the other");
+  assert.equal(m.movingIcon("living", "Gym", ""), "nsliving:gym");
+  assert.equal(m.movingIcon("living", "Garage", "mdi:garage"), "nsliving:garage");
+  assert.equal(m.movingIcon("living", "Party", "nsemoji:pizza"), "nsemoji:pizza", "an icon someone chose stays");
+  const style = m.normalize({}).style;
+  assert.equal(style.play, "point");
+  assert.equal(style.restIcons, true);
+  assert.equal(m.normalize({ style: { play: "always", restIcons: false } }).style.play, "always");
+  assert.equal(m.normalize({ style: { play: "always", restIcons: false } }).style.restIcons, false);
+});
+test("icons rest while their device is off", () => {
+  const states = { a: { state: "off" }, b: { state: "on" }, c: { state: "0.0", attributes: {} }, d: { state: "0", attributes: { device_class: "temperature" } }, e: { state: "unlocked" }, f: { state: "locked" } };
+  const rest = (id) => m.isResting(states, id);
+  assert.deepEqual(["a", "b", "c", "d", "e", "f", "gone", ""].map(rest), [true, false, true, false, false, false, false, false]);
+});

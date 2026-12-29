@@ -21,7 +21,7 @@
 
 Created by Degederon as a concept Home Assistant navigation application. Be sure to post your [comments and feedback](https://github.com/Degederon/NavStudio/issues)!
 
-NavStudio tidies up Home Assistant navigation. Group sidebar items into folding menus, give dashboard tabs their own sub-tabs, and add colors, glows, animations and more than 2,600 color icons. Live badges can show the temperature or flash an alert. Set it all up by pointing and clicking, with no YAML.
+NavStudio tidies up Home Assistant navigation. Group sidebar items into folding menus, give dashboard tabs their own sub-tabs, and add colors, glows, animations and more than 3,100 color icons. Live badges can show the temperature or flash an alert. Set it all up by pointing and clicking, with no YAML.
 
 **▶ [Watch the NavStudio video on YouTube](https://www.youtube.com/watch?v=pF6AqURdAdg)**
 
@@ -58,7 +58,8 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 | **Dashboard sub-tabs** | Group the tabs across the top of a dashboard. Sub-tabs show in a second row or a drop-down menu. |
 | **Dashboard tabs in the sidebar** | A dashboard can list its tabs right under its name in the sidebar. |
 | **Sort it for me** | One click makes a first set of groups, such as Weather, Family and Admin, from what is in your sidebar. |
-| **2,640 color icons** | Smart home devices, moving weather, food, animals, faces, flags and more, all built in. |
+| **Living and Neon icons** | 252 subjects drawn for NavStudio in two moving styles: washers turn, flames flicker, and light runs along neon tubes. |
+| **3,144 color icons** | Smart home devices, moving weather, food, animals, faces, flags and more, all built in. |
 | **Use color icons** | One click gives every item a color icon that fits its name. |
 | **Six looks** | Clean, Neon, Aurora, Glass, Sunset and Candy, with **Surprise me** for a random mix. |
 | **Your own colors and effects** | Colors and gradients for every group, plus shapes, glows, moving borders, hover effects and icon animations. |
@@ -201,7 +202,7 @@ Select the box under **Icon** to open the icon library. Then:
 1. Type a word, such as `garden`.
 2. Click the icon you like.
 
-To give the whole menu color icons at once, scroll up and select **Use color icons**. The same button turns them back to one color.
+To give the whole menu color icons at once, scroll up and select **Use color icons**. The same button turns them back to one color. For icons that move, select **Use Living icons** or **Use Neon icons**.
 
 <img src="https://raw.githubusercontent.com/Degederon/NavStudio/main/docs/images/walkthrough/04-icon.jpg" alt="Searching the icon library for garden" width="100%">
 
@@ -284,16 +285,26 @@ In the editor, click a dashboard and turn on **Show this dashboard's tabs under 
 - **Everything at once:** in the editor, select **Use color icons** on the **Left menu** page. Do the same on the **Dashboard tabs** page for the tabs of a dashboard.
 - **One at a time:** click an item, select the box under **Icon**, then pick a subject or search for a word such as `stove`.
 - **One color** at the end of the subjects holds Home Assistant's own icons.
-- The weather icons move. They stand still when **Amount of motion** is **Calm** or **Off**, or when your device asks for less motion.
+- The Living, Neon and weather icons move. They stand still when **Amount of motion** is **Calm** or **Off**, or when your device asks for less motion.
 
 | Subject | Icons |
 |---|---|
+| Living (moving, drawn for NavStudio) | 252 |
+| Neon (moving, drawn for NavStudio) | 252 |
 | Smart home (drawn for NavStudio) | 96 |
 | Weather (moving) | 198 |
 | Objects, travel and places, nature, food, fun and sport, people, faces and hearts, symbols | 1,577 |
 | Glossy | 199 |
 | Office | 312 |
 | Flags | 258 |
+
+### Living and Neon icons
+
+Both sets cover the same 252 subjects: rooms, climate, lights, kitchen, security, energy, water, garden, weather, media, family, travel, apps and holidays. Each icon has one simple movement.
+
+- **Use Living icons** and **Use Neon icons**, next to **Use color icons**, change the whole menu or all tabs of a dashboard in one click. Emoji and other icons you chose yourself stay.
+- They are built to keep the menu fast. An icon moves only on the open page and where you point. To let them all move, open the **Looks** page and set **Living and Neon icons** to **Always move**.
+- An icon rests, still and gray, while its device is off, idle or at 0. This follows the live value you gave the item. You can turn it off on the **Looks** page.
 
 The color icons are for the sidebar, tabs and sub-tabs. Cards inside your dashboards keep using Home Assistant's icons.
 
@@ -380,7 +391,7 @@ npm test
 
 ## Icon credits
 
-The smart home icons are part of NavStudio. The others come from these open collections, all under the MIT license. The full notices are in [ICON-LICENSES.md](custom_components/navstudio/ICON-LICENSES.md).
+The Living, Neon and smart home icons are part of NavStudio. The others come from these open collections, all under the MIT license. The full notices are in [ICON-LICENSES.md](custom_components/navstudio/ICON-LICENSES.md).
 
 | Icons | Made by |
 |---|---|
