@@ -137,8 +137,13 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 export function ico(name, cls = "", slot = nothing) {
   const file = colorFile(name);
   if (!file) return html`<ha-icon class=${cls} slot=${slot} .icon=${name}></ha-icon>`;
-  const still = file.startsWith("weather/") && (calm.matches || core.active?.style.motion !== "full");
-  return html`<img class=${`ss-pic ${cls}`} slot=${slot} src=${iconUrl(`${file}${still ? ".still" : ""}.svg`)} alt="" draggable="false" />`;
+  const moving = /^(weather|living|neon)\//.test(file);
+  const style = core.active?.style;
+  const still = moving && (calm.matches || style?.motion !== "full");
+  // "Where you point": the still picture shows, and the row swaps in the moving one.
+  const wait = /^(living|neon)\//.test(file) && !still && style.play === "point" && !cls.includes("go");
+  const url = (rest) => iconUrl(`${file}${rest ? ".still" : ""}.svg`);
+  return html`<img class=${`ss-pic ${cls}`} slot=${slot} style=${wait ? `--ss-go:url("${url(false)}")` : nothing} src=${url(still || wait)} alt="" draggable="false" />`;
 }
 
 const DROPS = [4, 13, 22, 31, 41, 52, 61, 70, 79, 88, 95];

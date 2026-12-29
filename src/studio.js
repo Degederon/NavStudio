@@ -14,6 +14,7 @@ const WORDS = {
   active: ["Open page effect", { none: "None", bar: "Side bar", glow: "Glow", pulse: "Pulse", shimmer: "Shimmer", flow: "Flowing color", comet: "Racing border" }],
   hover: ["When you point at it", { none: "Nothing", slide: "Slide", lift: "Lift", zoom: "Zoom", spotlight: "Spotlight", tilt: "Tilt" }],
   icon: ["Icon movement", { none: "None", bounce: "Bounce", spin: "Spin", wiggle: "Wiggle", beat: "Heartbeat", flip: "Flip" }],
+  play: ["Living and Neon icons", { point: "Move where you point", always: "Always move" }],
   open: ["Groups open with", { none: "No animation", slide: "Slide", cascade: "Cascade", flip: "Unfold" }],
   back: ["Menu background", { theme: "Your theme", wash: "Color wash", gradient: "Gradient", aurora: "Moving aurora" }],
   motion: ["Amount of motion", { full: "Full", calm: "Calm", off: "Off" }],
@@ -340,7 +341,7 @@ class Studio extends LitElement {
       <input type="text" aria-label="Search icons" autocomplete="off" placeholder=${`Search ${(Math.floor((library.count + iconList.length) / 100) * 100).toLocaleString("en-US")} icons`} .value=${pick.q} @input=${(e) => (this.pick = { ...pick, q: e.target.value, n: 120 })} />
       <div class="cats">${[...library.cats, { id: "one", label: "One color" }].map((c) => html`<button class=${!q && c.id === pick.cat ? "on" : ""} aria-pressed=${String(!q && c.id === pick.cat)} @click=${() => (this.pick = { ...pick, q: "", cat: c.id, n: 120 })}>${c.label}</button>`)}</div>
       ${/^(?!mdi:|ns)[a-z0-9]+:[a-z0-9_-]+$/i.test(typed) && ICON.test(typed) ? html`<button class="own" @click=${() => choose(typed)}>${ico(typed)} Use ${typed}</button>` : nothing}
-      <div class="grid" @scroll=${more}>${all.slice(0, pick.n).map((x) => html`<button title=${x.t} aria-label=${x.t} class=${x.v === value ? "on" : ""} @click=${() => choose(x.v)}>${ico(x.v)}</button>`)}</div>
+      <div class="grid" @scroll=${more}>${all.slice(0, pick.n).map((x) => html`<button title=${x.t} aria-label=${x.t} class=${x.v === value ? "on" : ""} @click=${() => choose(x.v)}>${ico(x.v, "go")}</button>`)}</div>
       ${all.length ? nothing : html`<p>No icon found. Try another word.</p>`}
     </div>`;
   }

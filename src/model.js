@@ -17,6 +17,7 @@ export const CHOICES = {
   active: ["none", "bar", "glow", "pulse", "shimmer", "flow", "comet"],
   hover: ["none", "slide", "lift", "zoom", "spotlight", "tilt"],
   icon: ["none", "bounce", "spin", "wiggle", "beat", "flip"],
+  play: ["point", "always"],
   open: ["none", "slide", "cascade", "flip"],
   back: ["theme", "wash", "gradient", "aurora"],
   motion: ["full", "calm", "off"],
@@ -31,7 +32,7 @@ export const LOOKS = {
   candy: { name: "Candy", c1: "#ff6fb5", c2: "#f08a24", shape: "pill", fill: "solid", active: "pulse", hover: "zoom", icon: "bounce", open: "cascade", back: "theme" },
 };
 
-export const DEFAULT_STYLE = { ...pick(LOOKS.clean), motion: "full", topTabs: true, tintIcons: true };
+export const DEFAULT_STYLE = { ...pick(LOOKS.clean), motion: "full", play: "point", topTabs: true, tintIcons: true };
 export const DEFAULT_OPTS = { accordion: false, startFolded: false, counts: true, search: false, smallTickers: true };
 
 function pick({ name, ...rest }) {
@@ -238,7 +239,7 @@ export function suggest(entries) {
 /* ---- color icons ---- */
 
 // "nshome:stove" is a picture from the color library. Anything else ("mdi:stove") is a Home Assistant icon.
-const COLOR = /^ns(home|weather|emoji|glossy|flat|flag):([a-z0-9-]+)$/;
+const COLOR = /^ns(living|neon|home|weather|emoji|glossy|flat|flag):([a-z0-9-]+)$/;
 export function colorFile(name) {
   const m = COLOR.exec(name || "");
   return m && `${m[1]}/${m[2]}`;

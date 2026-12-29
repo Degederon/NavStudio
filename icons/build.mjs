@@ -4,6 +4,8 @@ import { createRequire } from "node:module";
 import { strToU8, zipSync } from "fflate";
 import { colorFile, COLOR_RULES } from "../src/model.js";
 import home from "./home.mjs";
+import { live as first, neon } from "./living-first.mjs";
+import more from "./living-more.mjs";
 
 const need = createRequire(import.meta.url);
 const set = (n) => need(`@iconify-json/${n}/icons.json`);
@@ -24,6 +26,18 @@ const add = (s, kind, from, name, pad = 0) => {
 };
 // extra: search words that are not already in the name
 const cat = (id, label, kind, list) => cats.push({ id, label, kind, icons: list.map(([n, k = []]) => [n, words(k).filter((w) => !n.split("-").includes(w)).slice(0, 14).join(" ")]) });
+
+/* our own, moving */
+const SAME = { lights: "light-bulb", climate: "thermostat", fire: "fireplace", lock: "smart-lock", camera: "security-camera", bell: "doorbell", energy: "home-energy", solar: "solar-panel", music: "speaker", vacuum: "robot-vacuum" };
+const named = (set) => Object.fromEntries(Object.entries(set).map(([n, x]) => [SAME[n] || n, x]));
+for (const [kind, label, all] of [["living", "Living (moving)", { ...named(first), ...more }], ["neon", "Neon (moving)", named(neon)]]) {
+  for (const [n, { defs, css, body }] of Object.entries(all)) {
+    const draw = (style) => `${style ? `<style>${style}</style>` : ""}<defs>${defs}</defs>${body.replace(/\n\s*/g, "")}`;
+    put(kind, n, draw(`${css.replace(/\s+/g, " ")}@media(prefers-reduced-motion:reduce){*{animation:none!important}}`), 70, 70, -3, -3);
+    put(kind, `${n}.still`, draw(`${css.replace(/\s+/g, " ").replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*\}/g, "")}*{animation:none!important}`), 70, 70, -3, -3);
+  }
+  cat(kind, label, kind, Object.keys(all).map((n) => [n, home[n]?.[0]]));
+}
 
 /* our own */
 for (const [n, [, body]] of Object.entries(home)) put("home", n, body, 48);

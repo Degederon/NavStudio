@@ -55,6 +55,9 @@ export const LOOK_CSS = `
 /* color icons, with a thin light edge so they stand out on a colored row */
 .ss-pic{width:26px;height:26px;margin:-1px;flex:none;display:block;object-fit:contain;-webkit-user-drag:none;filter:drop-shadow(0 0 .7px rgba(0,0,0,.5))}
 .ss-row:is(.hdr,.act) .ss-pic{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}
+/* a moving icon can wait until you point at its row, or until its page is open */
+.ss-row.act .ss-pic[style],ha-tab-group-tab[active] .ss-pic[style]{content:var(--ss-go)}
+@media (hover:hover){.ss-row:hover .ss-pic[style],ha-tab-group-tab:hover .ss-pic[style]{content:var(--ss-go)}}
 /* icons move when you point at a row, and on the open page once */
 @keyframes ss-i-bounce{30%{transform:translateY(-5px)}60%{transform:translateY(2px)}}
 @keyframes ss-i-spin{to{transform:rotate(360deg)}}
