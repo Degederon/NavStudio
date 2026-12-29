@@ -6,7 +6,7 @@
 
 **Folding sidebar menus and dashboard sub-tabs for Home Assistant, with color and motion.**
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS Integration](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](#part-1-install-navstudio)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/badge/version-1.2.0-6E56CF.svg)](https://github.com/Degederon/NavStudio/blob/main/CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English-2E9E6B.svg)](custom_components/navstudio/translations)
@@ -41,6 +41,7 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 - [Looks and effects](#looks-and-effects)
 - [Live badges and alerts](#live-badges-and-alerts)
 - [Layouts for each person](#layouts-for-each-person)
+- [How it works](#how-it-works)
 - [Troubleshooting](#troubleshooting)
 - [Removing NavStudio](#removing-navstudio)
 - [Comments and feedback](#comments-and-feedback)
@@ -99,7 +100,7 @@ All pictures are of NavStudio in Home Assistant with example dashboards.
 
 ## Requirements
 
-- Home Assistant **2026.12** or later. NavStudio isn't in the Marketplace list yet, so you add it as a **custom repository** by pasting its link.
+- Home Assistant **2026.12** or later.
 - A current browser. NavStudio was tested in Chrome, at computer and phone sizes.
 - Don't use it together with another add-on that changes the sidebar, such as Easy Sidebar Pro.
 
@@ -109,18 +110,25 @@ Follow these parts in order. Each one only needs doing once.
 
 ### Part 1: Install NavStudio
 
-**As a custom repository (recommended)**
+**From the Marketplace (recommended)**
 
-NavStudio isn't in the Marketplace list yet, so searching there won't find it. You add it once with its GitHub link, and the Marketplace then installs and updates it like anything else. The Marketplace is HACS, which has been part of Home Assistant since 2026.11.
+The Marketplace is HACS, which has been part of Home Assistant since 2026.11.
 
 1. Go to **Settings → Marketplace**.
 2. The first time, read the warning, tick **I understand the risks and agree**, and select **Continue**.
-3. Select **Add from link**.
-4. Paste `https://github.com/Degederon/NavStudio` into **GitHub link**.
-5. If a **Type** box shows, set it to **Integration**. Then select **Add**.
-6. The first time, Home Assistant asks you to **connect GitHub**. Select **Continue** and enter the code it shows on the GitHub page that opens. You need a free GitHub account.
-7. NavStudio now shows in your Marketplace. Open it and select **Install**.
-8. A first install needs no restart: carry on with Part 2. If Home Assistant says it needs a restart, which it does after an update, select **Restart Home Assistant** first.
+3. Open **Browse** and search for **NavStudio**.
+4. Open **NavStudio** and select **Install**. If the search doesn't find it, add it as a custom repository first, as described below.
+5. A first install needs no restart: carry on with Part 2. If Home Assistant says it needs a restart, which it does after an update, select **Restart Home Assistant** first.
+
+**If the search doesn't find NavStudio: add it as a custom repository**
+
+New apps wait a while before they join the Marketplace list. Until then, add NavStudio once with its link. After that the Marketplace installs and updates it like anything else.
+
+1. In the Marketplace, select **Add from link**.
+2. Paste `https://github.com/Degederon/NavStudio` into **GitHub link**.
+3. If a **Type** box shows, set it to **Integration**. Then select **Add**.
+4. The first time, Home Assistant asks you to **connect GitHub**. Select **Continue** and enter the code it shows on the GitHub page that opens. You need a free GitHub account.
+5. Go on with step 4 above.
 
 **Manual installation**
 
@@ -319,6 +327,14 @@ Your layout belongs to your Home Assistant user, so it follows you to every devi
 - save your layout to a file, or load one
 - go back to the original sidebar
 - as an admin, use your layout as the starting layout for everyone who hasn't made their own
+
+## How it works
+
+- NavStudio adds one script to the Home Assistant pages in your browser. The script draws the sidebar and the tabs at the top of a dashboard in place of Home Assistant's own. It does not change Home Assistant's files, your dashboards or your entities.
+- Home Assistant has no official way to do this, so an update of Home Assistant can break it. NavStudio then switches the broken part off, and the normal sidebar or tabs come back.
+- Your layout is kept in Home Assistant's own per-user settings. NavStudio stores nothing else there.
+- The icons can be opened without logging in, like Home Assistant's own icons. They are the same pictures for everyone and say nothing about your home.
+- On phones and tablets, and only if you use [HATickerSec](https://github.com/Degederon/HATickerSec), also made by Degederon, NavStudio limits how high its news tickers get. You can change this on the **More** page.
 
 ## Troubleshooting
 

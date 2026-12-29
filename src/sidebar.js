@@ -1,6 +1,6 @@
 import { html, nothing } from "lit";
 import { addStyles, applyStyle, badgeEl, CHEV, core, fly, here, ico, live, rowStyle, spot } from "./core.js";
-import { FIXED, keyOf, placed, viewIcon, viewKey, viewName, viewShown } from "./model.js";
+import { FIXED, keyOf, placed, safeUrl, viewIcon, viewKey, viewName, viewShown } from "./model.js";
 import { SIDEBAR_CSS } from "./styles.js";
 import { openStudio } from "./studio.js";
 
@@ -40,9 +40,11 @@ function childrenOfDash(hass, path) {
 
 function entryOf(hass, it, cfg, native, selected) {
   if (it.t === "link") {
-    if (!it.url) return null;
-    const inside = it.url.startsWith("/");
-    return { key: keyOf(it), it, title: it.name || it.url, icon: it.icon || "mdi:link-variant", href: it.url, target: !inside || it.newTab ? "_blank" : null, active: inside && here() === it.url.split("?")[0].replace(/\/+$/, ""), kids: [] };
+    // Checked again here, because the live preview shows an address while it is being typed.
+    const url = safeUrl(it.url);
+    if (!url) return null;
+    const inside = url.startsWith("/");
+    return { key: keyOf(it), it, title: it.name || url, icon: it.icon || "mdi:link-variant", href: url, target: !inside || it.newTab ? "_blank" : null, active: inside && here() === url.split("?")[0].replace(/\/+$/, ""), kids: [] };
   }
   if (!usable(hass, it.path, cfg, native)) return null;
   const p = hass.panels[it.path];

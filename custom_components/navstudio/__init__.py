@@ -25,7 +25,12 @@ URL = "/navstudio/navstudio.js"
 
 
 class IconView(HomeAssistantView):
-    """Hand out the color icons. They are plain pictures, the same for everyone."""
+    """Hand out the color icons.
+
+    An <img> cannot send a login, so this is open, like Home Assistant's own static
+    files. It only serves pictures that ship with this integration, by exact name from
+    a fixed list. Nothing here comes from the user or the home.
+    """
 
     url = "/navstudio/icons/{name:.+}"
     name = "navstudio:icons"
@@ -55,6 +60,11 @@ class IconView(HomeAssistantView):
         return response
 
 
+def _load_icons() -> IconView:
+    """Read the icon library from disk."""
+    return IconView(ICONS.read_bytes())
+
+
 def _fingerprint() -> str:
     """Return a short hash of the module, so browsers never run an old copy."""
     return hashlib.sha256(FILE.read_bytes()).hexdigest()[:12]
@@ -67,9 +77,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.http.async_register_static_paths(
             [StaticPathConfig(URL, str(FILE), False)]
         )
-        hass.http.register_view(
-            IconView(await hass.async_add_executor_job(ICONS.read_bytes))
-        )
+        hass.http.register_view(await hass.async_add_executor_job(_load_icons))
         data["served"] = True
     data["url"] = f"{URL}?v={await hass.async_add_executor_job(_fingerprint)}"
     add_extra_js_url(hass, data["url"])

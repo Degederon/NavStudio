@@ -37,3 +37,8 @@ jobs:
         uses: actions/checkout@v5
       - name: Run the tests
         run: node --test tests/*.mjs
+      - name: Check that the shipped files are built from the source
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code

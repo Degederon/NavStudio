@@ -7,7 +7,7 @@ const last = new Map(); // group id -> the sub-tab opened last
 
 export const rootUrl = (root) => root.panel?.url_path || root.route?.prefix?.replace(/^\//, "").split("/")[0] || "";
 
-function clean(sr) {
+export function clean(sr) {
   sr.querySelectorAll(".ss-tg").forEach((n) => n.remove());
   sr.querySelectorAll(".ss-hid").forEach((n) => n.classList.remove("ss-hid"));
   sr.querySelectorAll(".ss-own").forEach((n) => n.remove());

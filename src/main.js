@@ -1,6 +1,6 @@
 import { core, getHass, homeAssistant } from "./core.js";
 import { afterUpdate, renderPanels } from "./sidebar.js";
-import { syncTabs } from "./tabs.js";
+import { clean, syncTabs } from "./tabs.js";
 import { watchTickers } from "./tickers.js";
 
 const off = new URLSearchParams(location.search).get("navstudio") === "off";
@@ -61,11 +61,12 @@ function patchSidebar(cls) {
   p.updated = function (changed) {
     updated?.call(this, changed);
     track(this);
-    if (!core.active) return;
+    if (!core.active || status.sidebar === "failed") return;
     try {
       afterUpdate(this);
     } catch (err) {
       fail("sidebar", err);
+      moved(); // draw the normal menu right away
     }
   };
   status.sidebar = "on";
@@ -82,6 +83,7 @@ function patchTabs(cls) {
       syncTabs(this);
     } catch (err) {
       fail("tabs", err);
+      if (this.shadowRoot) clean(this.shadowRoot); // show the tabs that were hidden
     }
   };
   status.tabs = "on";
