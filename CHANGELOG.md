@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+- New: two sets of moving icons, drawn for NavStudio. **Living** icons are in full color and **Neon** icons are glowing tubes. Both cover the same 252 subjects, from rooms and appliances to energy, weather, travel and holidays.
+- **Use Living icons** and **Use Neon icons** change your whole sidebar, or all tabs of a dashboard, in one click. Emoji and other icons you chose yourself stay.
+- Made to keep the menu fast: each icon has one simple movement, and by default only the open page and the item you point at move. **Always move** is a choice on the **Looks** page.
+- Living and Neon icons rest, still and gray, while their device is off, idle or at 0. You can turn this off on the **Looks** page.
+- They stand still when **Amount of motion** is **Calm** or **Off**, or when your device asks for less motion.
+
 ## 1.2.0
 - New: on phones and tablets, the news tickers of [HATickerSec](https://github.com/Degederon/HATickerSec) use up to 10% of the screen, so the sidebar keeps its pages. NavStudio detects the device by itself. Computers keep the size set in HATickerSec.
 - The setting is on the editor's **More** page, under **Phones and tablets**, and is on by default. Off, the tickers use up to 50%.

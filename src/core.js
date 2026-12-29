@@ -1,5 +1,5 @@
 import { html, nothing, render } from "lit";
-import { badgeOf, clone, colorFile, colorVars, isAlert, normalize, paint, shift, sky } from "./model.js";
+import { badgeOf, clone, colorFile, colorVars, isAlert, isResting, normalize, paint, shift, sky } from "./model.js";
 import { FLY_CSS } from "./styles.js";
 
 export const KEY = "navstudio";
@@ -132,18 +132,21 @@ export function addStyles(root, css) {
 }
 
 // One icon: a picture from the color library, or a Home Assistant icon. slot is for the sidebar's own rows.
+// rest: the device behind it is off. In cls, "plays" means that a moving icon does not wait to be pointed at.
 export const iconUrl = (file) => `/navstudio/icons/${file}?v=${ICONS_V}`;
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
-export function ico(name, cls = "", slot = nothing) {
+export function ico(name, cls = "", slot = nothing, rest = false) {
   const file = colorFile(name);
   if (!file) return html`<ha-icon class=${cls} slot=${slot} .icon=${name}></ha-icon>`;
   const moving = /^(weather|living|neon)\//.test(file);
   const style = core.active?.style;
-  const still = moving && (calm.matches || style?.motion !== "full");
+  const own = /^(living|neon)\//.test(file);
+  const off = own && rest && style?.restIcons;
+  const still = moving && (off || calm.matches || style?.motion !== "full");
   // "Where you point": the still picture shows, and the row swaps in the moving one.
-  const wait = /^(living|neon)\//.test(file) && !still && style.play === "point" && !cls.includes("go");
-  const url = (rest) => iconUrl(`${file}${rest ? ".still" : ""}.svg`);
-  return html`<img class=${`ss-pic ${cls}`} slot=${slot} style=${wait ? `--ss-go:url("${url(false)}")` : nothing} src=${url(still || wait)} alt="" draggable="false" />`;
+  const wait = own && !still && style.play === "point" && !cls.includes("plays");
+  const url = (quiet) => iconUrl(`${file}${quiet ? ".still" : ""}.svg`);
+  return html`<img class=${`ss-pic ${cls} ${off ? "rest" : ""}`} slot=${slot} style=${wait ? `--ss-go:url("${url(false)}")` : nothing} src=${url(still || wait)} alt="" draggable="false" />`;
 }
 
 const DROPS = [4, 13, 22, 31, 41, 52, 61, 70, 79, 88, 95];
@@ -161,7 +164,7 @@ export const badgeEl = (b, extra = "") => (b ? html`<span class=${`ss-badge ${b.
 export function live(hass, it, kids = []) {
   const alarm = [it, ...kids].find((x) => isAlert(hass.states, x.alert))?.alert;
   const wx = it.weather ? weatherLayer(hass, it.weather) : null;
-  return { alarm, wx, badge: badgeOf(hass.states, it.badge || it.weather) };
+  return { alarm, wx, badge: badgeOf(hass.states, it.badge || it.weather), rest: isResting(hass.states, it.badge) };
 }
 
 export const rowStyle = (it, parent, l, n) => `${colorVars(it, parent)}${l?.alarm ? `--ss-al:${l.alarm.color};` : ""}--n:${n}`;
@@ -212,7 +215,7 @@ class Fly extends HTMLElement {
         ${entries.map((e, n) => html`<div class=${`ss-row ${e.active ? "act" : ""} ${e.live.alarm ? "alert" : ""}`} style=${rowStyle(e.it, group, e.live, n)} @pointermove=${spot}>
           <div class="ss-fx"></div>
           <a class="ss-main ss-tb" href=${e.href} target=${e.target || nothing} rel=${e.target ? "noreferrer" : nothing} aria-current=${e.active ? "page" : nothing}>
-            ${e.icon ? ico(e.icon, "ss-ic") : nothing}<span class="t">${e.title}</span>${badgeEl(e.live.badge)}
+            ${e.icon ? ico(e.icon, "ss-ic", undefined, e.live.rest) : nothing}<span class="t">${e.title}</span>${badgeEl(e.live.badge)}
           </a></div>`)}`,
       this.box
     );

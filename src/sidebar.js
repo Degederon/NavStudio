@@ -117,7 +117,7 @@ export function renderPanels(sb, panels, selected) {
         aria-current=${act ? "page" : nothing}
         @click=${e.group ? toggle : nothing}
       >
-        ${ico(e.icon, "ss-ic", "start")}
+        ${ico(e.icon, "ss-ic", "start", l.rest)}
         <span class="item-text" slot="headline">${e.title}</span>
         <div class="ss-end" slot="end">
           ${badgeEl(l.badge)}

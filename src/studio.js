@@ -1,7 +1,7 @@
 import { css, html, LitElement, nothing, unsafeCSS } from "lit";
 import { core, getHass, homeAssistant, ico, iconUrl } from "./core.js";
 import {
-  canReturn, clone, colorFile, colorIcon, DEFAULT_STYLE, find, HEX, ICON, keyOf, LOOKS, move, newGroup, newPage, normalize, nudge, paint, placed, plainIcon, safeUrl, shift, suggest, uid, viewIcon, viewKey, viewName, viewShown,
+  canReturn, clone, colorFile, colorIcon, DEFAULT_STYLE, find, HEX, ICON, keyOf, LOOKS, move, movingIcon, newGroup, newPage, normalize, nudge, paint, placed, plainIcon, safeUrl, shift, suggest, uid, viewIcon, viewKey, viewName, viewShown,
 } from "./model.js";
 import { isDashboard, panelIcon, panelTitle } from "./sidebar.js";
 import { LOOK_CSS } from "./styles.js";
@@ -301,7 +301,7 @@ class Studio extends LitElement {
     };
     const toggle = async () => {
       if (pick) return (this.pick = null);
-      this.pick = { id, q: "", cat: value && !file ? "one" : "home", n: 120 };
+      this.pick = { id, q: "", cat: value && !file ? "one" : file.match(/^(neon|home|weather)\//)?.[1] || "living", n: 120 };
       await loadIcons();
       this.requestUpdate();
       await this.updateComplete;
@@ -341,7 +341,7 @@ class Studio extends LitElement {
       <input type="text" aria-label="Search icons" autocomplete="off" placeholder=${`Search ${(Math.floor((library.count + iconList.length) / 100) * 100).toLocaleString("en-US")} icons`} .value=${pick.q} @input=${(e) => (this.pick = { ...pick, q: e.target.value, n: 120 })} />
       <div class="cats">${[...library.cats, { id: "one", label: "One color" }].map((c) => html`<button class=${!q && c.id === pick.cat ? "on" : ""} aria-pressed=${String(!q && c.id === pick.cat)} @click=${() => (this.pick = { ...pick, q: "", cat: c.id, n: 120 })}>${c.label}</button>`)}</div>
       ${/^(?!mdi:|ns)[a-z0-9]+:[a-z0-9_-]+$/i.test(typed) && ICON.test(typed) ? html`<button class="own" @click=${() => choose(typed)}>${ico(typed)} Use ${typed}</button>` : nothing}
-      <div class="grid" @scroll=${more}>${all.slice(0, pick.n).map((x) => html`<button title=${x.t} aria-label=${x.t} class=${x.v === value ? "on" : ""} @click=${() => choose(x.v)}>${ico(x.v, "go")}</button>`)}</div>
+      <div class="grid" @scroll=${more}>${all.slice(0, pick.n).map((x) => html`<button title=${x.t} aria-label=${x.t} class=${x.v === value ? "on" : ""} @click=${() => choose(x.v)}>${ico(x.v, "plays")}</button>`)}</div>
       ${all.length ? nothing : html`<p>No icon found. Try another word.</p>`}
     </div>`;
   }
@@ -358,7 +358,17 @@ class Studio extends LitElement {
   recolorButton(entries) {
     if (!entries.length) return nothing;
     const on = entries.some((x) => !colorFile(x.get()));
-    return html`<button @click=${() => this.recolor(entries, on)}>${ico(on ? "nsemoji:artist-palette" : "mdi:palette-outline")} ${on ? "Use color icons" : "Use one-color icons"}</button>`;
+    return html`<button @click=${() => this.recolor(entries, on)}>${ico(on ? "nsemoji:artist-palette" : "mdi:palette-outline")} ${on ? "Use color icons" : "Use one-color icons"}</button>${this.movingButtons(entries)}`;
+  }
+
+  // The same, with one of the moving sets.
+  movingButtons(entries) {
+    if (!entries.length) return nothing;
+    const use = (kind) => {
+      for (const x of entries) x.set(movingIcon(kind, x.name, x.get(), x.other));
+      this.touch();
+    };
+    return html`<button @click=${() => use("living")}>${ico("nsliving:house", "plays")} Use Living icons</button><button @click=${() => use("neon")}>${ico("nsneon:house", "plays")} Use Neon icons</button>`;
   }
 
   // Search box with suggestions: entities. id keeps each open list apart.
@@ -604,6 +614,7 @@ class Studio extends LitElement {
       <p class="hint">Groups with their own color keep it.</p>
       ${Object.entries(WORDS).map(([k, [label, names]]) => html`<div class="f"><span>${label}</span><div class="seg">${Object.entries(names).map(([v, n]) => html`<button class=${s[k] === v ? "on" : ""} aria-pressed=${String(s[k] === v)} @click=${() => { s[k] = v; this.touch(); }}>${n}</button>`)}</div></div>`)}
       ${this.check("Color the icons inside a colored group", s.tintIcons, (v) => (s.tintIcons = v))}
+      ${this.check("Living and Neon icons rest while their device is off", s.restIcons, (v) => (s.restIcons = v), "They follow the live value of the item: gray and still when it is off, idle or 0")}
       ${this.check("Use this look on dashboard tab groups too", s.topTabs, (v) => (s.topTabs = v))}`;
   }
 

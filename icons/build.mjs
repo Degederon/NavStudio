@@ -2,10 +2,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { strToU8, zipSync } from "fflate";
-import { colorFile, COLOR_RULES } from "../src/model.js";
+import { colorFile, COLOR_RULES, MOVING_RULES, movingIcon } from "../src/model.js";
 import home from "./home.mjs";
-import { live as first, neon } from "./living-first.mjs";
+import first from "./living-first.mjs";
 import more from "./living-more.mjs";
+import neon from "./neon.mjs";
+import { SUBJECTS, WORDS } from "./subjects.mjs";
 
 const need = createRequire(import.meta.url);
 const set = (n) => need(`@iconify-json/${n}/icons.json`);
@@ -28,15 +30,15 @@ const add = (s, kind, from, name, pad = 0) => {
 const cat = (id, label, kind, list) => cats.push({ id, label, kind, icons: list.map(([n, k = []]) => [n, words(k).filter((w) => !n.split("-").includes(w)).slice(0, 14).join(" ")]) });
 
 /* our own, moving */
-const SAME = { lights: "light-bulb", climate: "thermostat", fire: "fireplace", lock: "smart-lock", camera: "security-camera", bell: "doorbell", energy: "home-energy", solar: "solar-panel", music: "speaker", vacuum: "robot-vacuum" };
-const named = (set) => Object.fromEntries(Object.entries(set).map(([n, x]) => [SAME[n] || n, x]));
-for (const [kind, label, all] of [["living", "Living (moving)", { ...named(first), ...more }], ["neon", "Neon (moving)", named(neon)]]) {
+for (const [kind, label, all] of [["living", "Living (moving)", { ...first, ...more }], ["neon", "Neon (moving)", neon]]) {
   for (const [n, { defs, css, body }] of Object.entries(all)) {
     const draw = (style) => `${style ? `<style>${style}</style>` : ""}<defs>${defs}</defs>${body.replace(/\n\s*/g, "")}`;
     put(kind, n, draw(`${css.replace(/\s+/g, " ")}@media(prefers-reduced-motion:reduce){*{animation:none!important}}`), 70, 70, -3, -3);
     put(kind, `${n}.still`, draw(`${css.replace(/\s+/g, " ").replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*\}/g, "")}*{animation:none!important}`), 70, 70, -3, -3);
   }
-  cat(kind, label, kind, Object.keys(all).map((n) => [n, home[n]?.[0]]));
+  const list = Object.entries(SUBJECTS).flatMap(([group, names]) => names.split(" ").map((n) => [n, `${home[n]?.[0] || ""} ${WORDS[n] || ""} ${group}`]));
+  if (list.length !== Object.keys(all).length || list.some(([n]) => !all[n]) || Object.keys(home).some((n) => !all[n])) throw new Error(`${label}: the subjects and the drawings differ`);
+  cat(kind, label, kind, list);
 }
 
 /* our own */
@@ -106,7 +108,7 @@ land.sort((a, b) => a[1].localeCompare(b[1]));
 for (const [code] of land) add(flags, "flag", code, code);
 cat("flags", "Flags", "flag", land.map(([c, n]) => [c, `flag country ${n}`]));
 
-for (const n of [...COLOR_RULES.map((r) => r[1]), "nsglossy:apps", "nsemoji:file-folder", "nsemoji:link", "nsemoji:card-index-dividers", "nsemoji:artist-palette"])
+for (const n of [...COLOR_RULES.map((r) => r[1]), ...COLOR_RULES.flatMap(([, n]) => ["living", "neon"].map((k) => movingIcon(k, "", n))), ...MOVING_RULES.map(([, n]) => `nsliving:${n}`), "nsglossy:apps", "nsemoji:file-folder", "nsemoji:link", "nsemoji:card-index-dividers", "nsemoji:artist-palette"])
   if (!files[`${colorFile(n)}.svg`]) throw new Error(`No icon ${n}`);
 
 const count = cats.reduce((n, c) => n + c.icons.length, 0);

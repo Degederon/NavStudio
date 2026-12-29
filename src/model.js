@@ -32,7 +32,7 @@ export const LOOKS = {
   candy: { name: "Candy", c1: "#ff6fb5", c2: "#f08a24", shape: "pill", fill: "solid", active: "pulse", hover: "zoom", icon: "bounce", open: "cascade", back: "theme" },
 };
 
-export const DEFAULT_STYLE = { ...pick(LOOKS.clean), motion: "full", play: "point", topTabs: true, tintIcons: true };
+export const DEFAULT_STYLE = { ...pick(LOOKS.clean), motion: "full", play: "point", topTabs: true, tintIcons: true, restIcons: true };
 export const DEFAULT_OPTS = { accordion: false, startFolded: false, counts: true, search: false, smallTickers: true };
 
 function pick({ name, ...rest }) {
@@ -106,7 +106,7 @@ export function normalize(raw) {
   const r = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
   const seen = new Set();
   const s = r.style || {};
-  const style = { c1: color(s.c1), c2: color(s.c2), topTabs: s.topTabs !== false, tintIcons: s.tintIcons !== false };
+  const style = { c1: color(s.c1), c2: color(s.c2), topTabs: s.topTabs !== false, tintIcons: s.tintIcons !== false, restIcons: s.restIcons !== false };
   for (const [k, list] of Object.entries(CHOICES)) style[k] = oneOf(s[k], list, DEFAULT_STYLE[k]);
   const o = r.opts || {};
   const opts = {};
@@ -267,6 +267,25 @@ export const COLOR_RULES = [
 ];
 export const colorIcon = (title, other = "nsglossy:apps") => COLOR_RULES.find(([re]) => re.test(title.toLowerCase()))?.[1] || other;
 
+// The same for a moving set: kind is "living" or "neon". An icon someone chose from another set, such as an emoji, stays.
+export const MOVING_RULES = [
+  [/nursery|\bbaby/, "nursery"], [/\bgym\b|fitness|workout/, "gym"], [/basement|cellar/, "basement"], [/attic|loft/, "attic"], [/dining/, "dining-room"], [/play ?room/, "playroom"], [/game/, "game-controller"], [/closet|wardrobe/, "closet"],
+  [/workshop/, "workshop"], [/guest/, "guest-room"], [/balcony/, "balcony"], [/patio|porch|deck/, "patio"], [/driveway/, "driveway"], [/greenhouse/, "greenhouse"], [/garden/, "garden"], [/\bplants?\b/, "plant"], [/recipe/, "recipe"], [/package|deliver/, "package"],
+  [/printer/, "printer"], [/batter/, "home-battery"], [/space ?heater/, "space-heater"], [/fire ?(place|pit)|hearth/, "fireplace"], [/radiator|floor heat/, "radiator"], [/hot ?tub|spa\b/, "hot-tub"], [/holiday|christmas/, "holiday"], [/message|chat/, "message"], [/clock|alarm time/, "clock"], [/settings?/, "settings"], [/backup/, "backup"], [/network|unifi/, "network"], [/wi-?fi/, "wi-fi"], [/bluetooth/, "bluetooth"], [/database/, "database"], [/calendar|agenda|schedule/, "calendar"], [/birthday/, "birthday"], [/travel|trip|vacation/, "suitcase"], [/traffic|commute/, "traffic"],
+  [/music|spotify/, "music"], [/movie|theat|cinema/, "movie"], [/photo|picture/, "photo"], [/school|homework/, "school"], [/\bwork\b/, "work"], [/medic|pill/, "medicine"], [/\bcats?\b/, "cat"], [/aquarium|fish/, "aquarium"], [/person|people|users/, "users"], [/famil|kids/, "family"],
+];
+const OTHER_SETS = {
+  "nsweather:thunderstorms": "storm-alert", "nsweather:partly-cloudy-day": "cloud", "nsweather:snow": "winter", "nsweather:rain": "umbrella", "nsweather:wind": "wind-turbine", "nsflat:line-chart": "chart", "nsflat:calendar": "calendar",
+  "nsflat:conference-call": "family", "nsflat:shop": "shopping", "nsemoji:world-map": "map", "nsglossy:apps": "dashboard", "nsemoji:file-folder": "dashboard", "nsemoji:card-index-dividers": "dashboard", "nsemoji:link": "link",
+};
+export function movingIcon(kind, title, icon, other) {
+  const [, set, name] = COLOR.exec(icon || "") || [];
+  if (/^(home|living|neon)$/.test(set)) return `ns${kind}:${name}`;
+  if (set) return OTHER_SETS[icon] ? `ns${kind}:${OTHER_SETS[icon]}` : icon;
+  const own = MOVING_RULES.find(([re]) => re.test(title.toLowerCase()))?.[1];
+  return own ? `ns${kind}:${own}` : movingIcon(kind, "", colorIcon(title, other));
+}
+
 export const plainIcon = (name) => IDEAS.find((x) => x.name === name)?.icon || "";
 
 /* ---- dashboard views ---- */
@@ -293,6 +312,12 @@ export function isAlert(states, a) {
   if (a.op === "below") return n < a.value;
   const on = ON.has(s) || (Number.isFinite(n) && n > 0);
   return a.op === "off" ? !on : on;
+}
+
+// A device that is off or doing nothing. Its moving icon stands still in gray.
+export function isResting(states, id) {
+  const e = id && states?.[id];
+  return !!e?.state && (/^(off|idle|standby|docked|paused)$/.test(e.state) || (Number(e.state) === 0 && e.attributes?.device_class !== "temperature"));
 }
 
 // null, {dot:true} or {text}

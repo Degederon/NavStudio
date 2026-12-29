@@ -4,7 +4,7 @@ const rg = (id, ...st) => `<radialGradient id="${id}">${st.map(([o, c, a = 1]) =
 const icon = (defs, css, body) => ({ defs, css, body });
 // Kept light: these parts stand still, so each icon has one simple movement.
 const STILL = { house: ".s", lights: ".y,.f", fan: ".q", climate: ".w,.c", fire: ".k,.g", washer: ".u,.b,.j,.t", lock: ".n,.g", camera: ".r,.i", bell: ".w", energy: ".p,.z,.g", car: ".d,.c,.s", solar: ".h,.l", pool: ".v,.u,.g", music: ".q,.n", vacuum: ".m,.g,.d", radar: ".b" };
-export const live = {
+const first = {
   house: icon(lg("w", "#fff3dc", "#ffc58a") + lg("r", "#ff7b6b", "#c92a4e") + lg("d", "#8a5cf0", "#5130b0") + rg("g", [0, "#ffe27a", .9], [1, "#ffb52e", 0]),
     `.s{animation:s 3.6s linear infinite}.s2{animation-delay:-1.2s}.s3{animation-delay:-2.4s}@keyframes s{0%{transform:translate(0,6px) scale(.4);opacity:0}25%{opacity:.9}100%{transform:translate(7px,-13px) scale(1.5);opacity:0}}.s{transform-origin:47px 11px}
      .a{animation:a 5s ease-in-out infinite}.b{animation-delay:-2.5s}@keyframes a{0%,45%,100%{opacity:1}60%,85%{opacity:.18}}`,
@@ -78,19 +78,6 @@ export const live = {
     `.r{transform-origin:32px 32px;animation:r 3.200s linear infinite}@keyframes r{to{transform:rotate(360deg)}}.b{animation:b 3.200s linear infinite;animation-delay:-2.750s}.c{animation-delay:-1.050s}@keyframes b{0%{opacity:1}85%,99%{opacity:.25}100%{opacity:1}}`,
     `<circle cx="32" cy="32" r="30" fill="url(#o)"/><circle cx="32" cy="32" r="26" fill="url(#d)"/><g fill="none" stroke="#38ffb0" stroke-opacity=".45" stroke-width="1.500"><circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="17.500"/><path d="M32 6v52M6 32h52"/></g><g clip-path="url(#p)"><g class="r">${[...Array(10)].map((_, i) => `<path d="M32 32V6A26 26 0 0 0 ${(32 - 26 * Math.sin((i + 1) * .13)).toFixed(2)} ${(32 - 26 * Math.cos((i + 1) * .13)).toFixed(2)}z" fill="#4dffb8" opacity=".12"/>`).join("")}<path d="M32 32V6" stroke="#d2ffe9" stroke-width="2.400" stroke-linecap="round"/></g><circle class="b" cx="44" cy="23" r="9" fill="url(#s)"/><circle class="b c" cx="21" cy="43" r="7" fill="url(#e)"/></g><circle cx="32" cy="32" r="2.800" fill="#d2ffe9"/><path d="M10 21A24.500 24.500 0 0 1 25 9" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"/>`),
 };
-for (const [k, x] of Object.entries(STILL)) live[k].css += `${x}{animation:none!important}`;
-// Neon: one drawing per icon. A light runs along the tube.
-const N = {
-  house: "M8 31 32 9l24 22M14 27v28h36V27M27 55V40h10v15", lights: "M24 43c0-5-8-8-8-18a16 16 0 0 1 32 0c0 10-8 13-8 18zM25 50h14M28 57h8",
-  climate: "M27 36V13a5 5 0 0 1 10 0v23a11 11 0 1 1-10 0zM32 24v20M46 15h8M46 25h6", fan: "M32 32C20 26 22 9 32 9s10 14 0 23zM32 32c-1 13-18 19-23 10s7-15 23-10zM32 32c11-8 26 1 21 10s-17 4-21-10z",
-  fire: "M34 6c2 11 17 16 17 33a19 19 0 0 1-38 0c0-8 5-12 7-18 3 2 5 5 5 8 6-6 9-13 9-23zM32 38c4 4 6 7 6 11a6 6 0 0 1-12 0c0-4 4-6 6-11z", washer: "M13 6h38a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4zM17 14h5M36 14h11M46 37a14 14 0 1 1-28 0 14 14 0 0 1 28 0zM19 39c5-4 8 4 13 0s8-3 13 0",
-  lock: "M15 28h34a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4zM19 28v-8a13 13 0 0 1 26 0v8M32 40v7", camera: "M52 26a20 20 0 1 1-40 0 20 20 0 0 1 40 0zM40 26a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM20 43l-4 14h32l-4-14",
-  bell: "M32 7c-11 0-16 8-16 18 0 13-4 16-8 21h48c-4-5-8-8-8-21 0-10-5-18-16-18zM25 52a7 7 0 0 0 14 0", energy: "M37 5 13 36h15l-4 23 27-33H35z", car: "M6 44V34l9-3 6-14h23l9 14 6 3v10h-6M21 44h22M21 44a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0zM54 44a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0zM18 31h33",
-  solar: "M14 32h36l8 25H6zM10 44h44M26 32l-4 25M38 32l4 25M39 16a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM32 2v2M46 16h2M16 16h2", pool: "M5 36c7-7 11 5 18 0s11 5 18 0 11 5 18 0M5 50c7-7 11 5 18 0s11 5 18 0 11 5 18 0M20 30V13a6 6 0 0 1 11 0M42 30V13a6 6 0 0 1 11 0M20 21h22", music: "M22 49V14l31-6v35M22 23l31-6M22 49a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM53 43a7 7 0 1 1-14 0 7 7 0 0 1 14 0z",
-  vacuum: "M57 32a25 25 0 1 1-50 0 25 25 0 0 1 50 0zM9 24h46M40 38a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM27 15h10", radar: "M57 32a25 25 0 1 1-50 0 25 25 0 0 1 50 0zM45 32a13 13 0 1 1-26 0 13 13 0 0 1 26 0zM32 32 49 14M32 32h.1",
-};
-export const neon = Object.fromEntries(Object.entries(N).map(([k, d]) => [k, icon(
-  `<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="58" y2="58"><stop stop-color="#00f0ff"/><stop offset=".5" stop-color="#8f6bff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient>`,
-  `.r{stroke-dasharray:14 36;animation:r 2.600s linear infinite}@keyframes r{to{stroke-dashoffset:-100}}`,
-  `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="h" d="${d}" stroke="url(#g)" stroke-width="8.500" opacity=".2"/><path d="${d}" stroke="url(#g)" stroke-width="3.800"/><path class="r" d="${d}" stroke="#fff" stroke-width="2.200" pathLength="100"/></g>`)]));
-export const svg = ({ defs, css, body }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 70 70"><style>${css.replace(/\s+/g, " ")}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs>${defs}</defs>${body.replace(/\n\s*/g, "")}</svg>`;
+for (const [k, x] of Object.entries(STILL)) first[k].css += `${x}{animation:none!important}`;
+const NAMES = { lights: "light-bulb", climate: "thermostat", fire: "fireplace", lock: "smart-lock", camera: "security-camera", bell: "doorbell", energy: "home-energy", solar: "solar-panel", music: "speaker", vacuum: "robot-vacuum" };
+export default Object.fromEntries(Object.entries(first).map(([k, x]) => [NAMES[k] || k, x]));

@@ -1,4 +1,6 @@
-// The rest of the Living icons, on a 64 x 64 grid. Light comes from the top left.
+import extra from "./living-extra.mjs";
+
+// The smart home Living icons, on a 64 x 64 grid. Light comes from the top left.
 // Every icon is a function, so that it can ask for the gradients and movements it needs.
 let defs, moves, only, icon;
 const LEAVE_OUT = /^(?!key ).* ping$|^(fridge|holiday|air-purifier) (fall|rise)$/; // parts that only make sense while they move
@@ -67,7 +69,7 @@ const KEYS = {
 };
 // go(movement, seconds, content, {from: "x y", d: how far, wait: seconds, ease})
 const go = (name, t, body, { from = "32 32", d = "0", wait = 0, ease = /spin|back|wave|flow|shake/.test(name) ? "linear" : /ping|rise/.test(name) ? "ease-out" : "ease-in-out", alt = name === "flick" } = {}) => {
-  if (name !== only) return LEAVE_OUT.test(`${icon} ${name}`) ? "" : `<g>${body}</g>`;
+  if (only && name !== only) return LEAVE_OUT.test(`${icon} ${name}`) ? "" : `<g>${body}</g>`;
   moves.add(name);
   const [x, y] = from.split(" ");
   return `<g style="transform-origin:${x}px ${y}px;--d:${d};animation:${name} ${t}s ${ease} ${wait ? `-${wait}s ` : ""}infinite${alt ? " alternate" : ""}">${body}</g>`;
@@ -169,7 +171,8 @@ const draw = {
   holiday: () => [[8, 0], [55, 1], [17, 2], [47, 0.6]].map(([x, w]) => go("fall", 3, c(x, 10, 2, "#dffaff"), { d: "46px", wait: w, ease: "linear" })).join("") + r(27, 50, 10, 11, wood(), 2) + p("M32 32 8 53h48z", g("#2fc46a", "#07693a")) + p("M32 20 13 41h38z", g("#4fdc7a", "#0a8a4c")) + p("M32 7 18 27h28z", g("#7bf08a", "#12a558")) + s("M21 25q10 5 20-2M16 38q17 7 31-2M12 50q20 6 40-1", "#fff3a0", 1.6) + chase(1.6, [c(24, 27, 2.8, R) + c(44, 37, 2.8, R) + c(24, 51.500, 2.800, R), c(38, 24, 2.8, Y) + c(20, 39, 2.8, Y) + c(48, 49.500, 2.800, Y), c(32, 40.500, 2.800, C) + c(36, 52, 2.8, C) + c(14, 50.500, 2.800, C)], 0.3) + c(32, 7, 9, glow(Y, 0.9)) + go("pulse", 1.6, p("M32 0l2.300 5 5.200.6-3.900 3.600 1.100 5.300L32 11.800l-4.700 2.700 1.100-5.300-3.900-3.600 5.200-.6z", Y), { from: "32 7", d: 1.2 }),
 };
 
-export default Object.fromEntries(Object.entries(draw).map(([name, make]) => {
+const kit = { g, glow, ball, clip, metal, steel, dark, glass, wood, r, c, e, p, s, hi, at, go, chase, steam, wavy, drop, flame, bolt, home, tick, line, grass, wheel, T, K, B, Y, O, R, E, P, C };
+export default Object.fromEntries(Object.entries({ ...draw, ...extra(kit) }).map(([name, make]) => {
   defs = [];
   moves = new Set();
   only = MOVE[name];
