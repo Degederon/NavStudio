@@ -1,4 +1,5 @@
 import extra from "./living-extra.mjs";
+import maps from "./living-maps.mjs";
 
 // The smart home Living icons, on a 64 x 64 grid. Light comes from the top left.
 // Every icon is a function, so that it can ask for the gradients and movements it needs.
@@ -172,7 +173,7 @@ const draw = {
 };
 
 const kit = { g, glow, ball, clip, metal, steel, dark, glass, wood, r, c, e, p, s, hi, at, go, chase, steam, wavy, drop, flame, bolt, home, tick, line, grass, wheel, T, K, B, Y, O, R, E, P, C };
-export default Object.fromEntries(Object.entries({ ...draw, ...extra(kit) }).map(([name, make]) => {
+export default Object.fromEntries(Object.entries({ ...draw, ...extra(kit), ...maps(kit) }).map(([name, make]) => {
   defs = [];
   moves = new Set();
   only = MOVE[name];

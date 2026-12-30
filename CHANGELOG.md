@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.0
+- New: 24 weather map icons in both the Living and the Neon style: weather map, radar, radar loop, satellite, world, clouds, rain, snow, ice, hail, fog, lightning, tornado, hurricane track, temperature, wind, pressure, fronts, warnings, storm outlook, flood, waves, air quality and fire. They have their own subject, **Weather maps**, in the icon picker.
+
 ## 1.3.0
 - New: two sets of moving icons, drawn for NavStudio. **Living** icons are in full color and **Neon** icons are glowing tubes. Both cover the same 252 subjects, from rooms and appliances to energy, weather, travel and holidays.
 - **Use Living icons** and **Use Neon icons** change your whole sidebar, or all tabs of a dashboard, in one click. Emoji and other icons you chose yourself stay.
