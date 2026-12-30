@@ -31,7 +31,7 @@ const I = {
 };
 
 let iconList = null; // Home Assistant's own icons
-let library = null; // the color icons: {count, cats: [{id, label, kind, icons: [[name, search words]]}]}
+let library = null; // the color icons: {count, cats: [{id, label, kind, icons: [[name, search words, its own set if another]]}]}
 const loadIcons = async () => {
   try {
     library ||= await (await fetch(iconUrl("index.json"))).json();
@@ -320,7 +320,7 @@ class Studio extends LitElement {
     const q = pick.q.toLowerCase().trim();
     const words = q.replace(/^\w+:/, "").split(/[\s-]+/).filter(Boolean);
     const all = [];
-    const paint = (c) => c.icons.map(([n, k]) => ({ v: `ns${c.kind}:${n}`, t: c.kind === "flag" ? k.replace("flag country ", "") : n.replace(/-/g, " "), k }));
+    const paint = (c) => c.icons.map(([n, k, from]) => ({ v: `ns${from || c.kind}:${n}`, t: c.kind === "flag" ? k.replace("flag country ", "") : n.replace(/-/g, " "), k }));
     if (words.length) {
       const hit = (s) => words.every((w) => s.includes(w));
       // Matches at the start of a word in the name first, then the rest.

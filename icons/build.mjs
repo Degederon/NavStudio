@@ -7,7 +7,7 @@ import home from "./home.mjs";
 import first from "./living-first.mjs";
 import more from "./living-more.mjs";
 import neon from "./neon.mjs";
-import { SUBJECTS, WORDS } from "./subjects.mjs";
+import { MAPS, SUBJECTS, WORDS } from "./subjects.mjs";
 
 const need = createRequire(import.meta.url);
 const set = (n) => need(`@iconify-json/${n}/icons.json`);
@@ -26,8 +26,8 @@ const add = (s, kind, from, name, pad = 0) => {
   const w = i.width || s.width || 16, h = i.height || s.height || 16;
   put(kind, name, i.body, w - 2 * pad, h - 2 * pad, (i.left || 0) + pad, (i.top || 0) + pad);
 };
-// extra: search words that are not already in the name
-const cat = (id, label, kind, list) => cats.push({ id, label, kind, icons: list.map(([n, k = []]) => [n, words(k).filter((w) => !n.split("-").includes(w)).slice(0, 14).join(" ")]) });
+// extra: search words that are not already in the name. from: the set an icon comes from, when it is not the group's own
+const cat = (id, label, kind, list) => cats.push({ id, label, kind, icons: list.map(([n, k = [], ...from]) => [n, words(k).filter((w) => !n.split("-").includes(w)).slice(0, 14).join(" "), ...from]) });
 
 /* our own, moving */
 for (const [kind, label, all] of [["living", "Living (moving)", { ...first, ...more }], ["neon", "Neon (moving)", neon]]) {
@@ -37,7 +37,7 @@ for (const [kind, label, all] of [["living", "Living (moving)", { ...first, ...m
     put(kind, `${n}.still`, draw(`${css.replace(/\s+/g, " ").replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*\}/g, "")}*{animation:none!important}`), 70, 70, -3, -3);
   }
   const list = Object.entries(SUBJECTS).flatMap(([group, names]) => names.split(" ").map((n) => [n, `${home[n]?.[0] || ""} ${WORDS[n] || ""} ${group}`]));
-  if (list.length !== Object.keys(all).length || list.some(([n]) => !all[n]) || Object.keys(home).some((n) => !all[n])) throw new Error(`${label}: the subjects and the drawings differ`);
+  if (list.length + MAPS.length !== Object.keys(all).length || MAPS.some((n) => !all[n]) || list.some(([n]) => !all[n]) || Object.keys(home).some((n) => !all[n])) throw new Error(`${label}: the subjects and the drawings differ`);
   cat(kind, label, kind, list);
 }
 
@@ -56,7 +56,9 @@ for (const n of weather) {
   files[`weather/${n}.still.svg`] = still(files[`weather/${n}.svg`]);
 }
 const main = "clear-day clear-night partly-cloudy-day partly-cloudy-night cloudy rain thunderstorms thunderstorms-rain snow fog wind tornado hurricane lightning-bolt rainbow sunrise sunset thermometer humidity barometer umbrella snowflake".split(" ");
-cat("weather", "Weather (moving)", "weather", [...new Set([...main.filter((n) => weather.includes(n)), ...weather])].map((n) => [n, `weather ${/thunder/.test(n) ? "storm lightning" : ""} ${/clear-day|sun/.test(n) ? "sun sunny" : ""}`]));
+const sunny = (n) => [n, `weather ${/thunder/.test(n) ? "storm lightning" : ""} ${/clear-day|sun/.test(n) ? "sun sunny" : ""}`];
+const everyday = main.filter((n) => weather.includes(n));
+cat("weather", "Weather (moving)", "weather", [...everyday.map(sunny), ...["living", "neon"].flatMap((k) => MAPS.map((n) => [n, `weather map ${k} ${WORDS[n] || ""}`, k])), ...weather.filter((n) => !main.includes(n)).map(sunny)]);
 
 /* emoji, without the skin tone copies */
 const emoji = set("fluent-emoji-flat");

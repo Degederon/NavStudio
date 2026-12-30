@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.4.0
-- New: 24 weather map icons in both the Living and the Neon style: weather map, radar, radar loop, satellite, world, clouds, rain, snow, ice, hail, fog, lightning, tornado, hurricane track, temperature, wind, pressure, fronts, warnings, storm outlook, flood, waves, air quality and fire. They have their own subject, **Weather maps**, in the icon picker.
+- New: 48 moving weather map icons in the **Weather (moving)** group of the icon picker: 24 maps, each in the Living and the Neon style. They are weather map, radar, radar loop, satellite, world, clouds, rain, snow, ice, hail, fog, lightning, tornado, hurricane track, temperature, wind, pressure, fronts, warnings, storm outlook, flood, waves, air quality and fire.
 
 ## 1.3.0
 - New: two sets of moving icons, drawn for NavStudio. **Living** icons are in full color and **Neon** icons are glowing tubes. Both cover the same 252 subjects, from rooms and appliances to energy, weather, travel and holidays.

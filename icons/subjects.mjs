@@ -8,13 +8,14 @@ export const SUBJECTS = {
   "Rooms": "house smart-home sofa bed bathroom office dining-room nursery playroom game-room gym closet attic basement laundry-room workshop stairs balcony guest-room home-theater",
   "Yard and garden": "outside pool hot-tub sprinkler lawn-mower mailbox trash garden greenhouse plant watering-can bbq-grill campfire patio driveway shed beehive bird-feeder",
   "Weather extras": "radar weather-station storm-alert sunrise moon umbrella rainbow tide earthquake wildfire sun-protection",
-  "Weather maps": "weather-map radar-map radar-loop satellite world-weather cloud-map rain-map snow-map ice-map hail-map fog-map lightning-map tornado-map hurricane-track temperature-map wind-map pressure-map fronts-map warnings-map storm-outlook flood-map wave-map air-quality-map fire-map",
   "Media and fun": "television media speaker smart-speaker voice-assistant remote-control music headphones movie game-controller radio podcast microphone photo guitar dice trophy party book",
   "Family and daily life": "task-board notes shopping news intercom pet robot-vacuum family baby calendar clock alarm-clock timer medicine heart school work birthday message phone-call cat aquarium",
   "Cars and travel": "car bus train plane bike truck motorcycle fuel traffic map location suitcase boat",
   "Apps and system": "dashboard router server hub mqtt terminal file-editor tools admin history logbook chart phone-app tablet settings backup update cloud database wi-fi bluetooth network users search favorite link download power restart printer",
   "Seasons and holidays": "holiday new-year valentine easter spring summer fall winter halloween thanksgiving fireworks gift snowman",
 };
+// In both styles too, but shown in the Weather (moving) group.
+export const MAPS = "weather-map radar-map radar-loop satellite world-weather cloud-map rain-map snow-map ice-map hail-map fog-map lightning-map tornado-map hurricane-track temperature-map wind-map pressure-map fronts-map warnings-map storm-outlook flood-map wave-map air-quality-map fire-map".split(" ");
 export const WORDS = {
   "family": "people home",
   "users": "people person",

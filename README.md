@@ -58,7 +58,7 @@ NavStudio tidies up Home Assistant navigation. Group sidebar items into folding 
 | **Dashboard sub-tabs** | Group the tabs across the top of a dashboard. Sub-tabs show in a second row or a drop-down menu. |
 | **Dashboard tabs in the sidebar** | A dashboard can list its tabs right under its name in the sidebar. |
 | **Sort it for me** | One click makes a first set of groups, such as Weather, Family and Admin, from what is in your sidebar. |
-| **Living and Neon icons** | 276 subjects drawn for NavStudio in two moving styles: washers turn, flames flicker, and light runs along neon tubes. |
+| **Living and Neon icons** | 252 subjects drawn for NavStudio in two moving styles: washers turn, flames flicker, and light runs along neon tubes. |
 | **3,192 color icons** | Smart home devices, moving weather, food, animals, faces, flags and more, all built in. |
 | **Use color icons** | One click gives every item a color icon that fits its name. |
 | **Six looks** | Clean, Neon, Aurora, Glass, Sunset and Candy, with **Surprise me** for a random mix. |
@@ -289,10 +289,10 @@ In the editor, click a dashboard and turn on **Show this dashboard's tabs under 
 
 | Subject | Icons |
 |---|---|
-| Living (moving, drawn for NavStudio) | 276 |
-| Neon (moving, drawn for NavStudio) | 276 |
+| Living (moving, drawn for NavStudio) | 252 |
+| Neon (moving, drawn for NavStudio) | 252 |
 | Smart home (drawn for NavStudio) | 96 |
-| Weather (moving) | 198 |
+| Weather (moving), with 48 weather map icons drawn for NavStudio | 246 |
 | Objects, travel and places, nature, food, fun and sport, people, faces and hearts, symbols | 1,577 |
 | Glossy | 199 |
 | Office | 312 |
@@ -300,7 +300,7 @@ In the editor, click a dashboard and turn on **Show this dashboard's tabs under 
 
 ### Living and Neon icons
 
-Both sets cover the same 276 subjects: rooms, climate, lights, kitchen, security, energy, water, garden, weather, weather maps, media, family, travel, apps and holidays. Each icon has one simple movement.
+Both sets cover the same 252 subjects: rooms, climate, lights, kitchen, security, energy, water, garden, weather, media, family, travel, apps and holidays. Each icon has one simple movement.
 
 - **Use Living icons** and **Use Neon icons**, next to **Use color icons**, change the whole menu or all tabs of a dashboard in one click. Emoji and other icons you chose yourself stay.
 - They are built to keep the menu fast. An icon moves only on the open page and where you point. To let them all move, open the **Looks** page and set **Living and Neon icons** to **Always move**.
